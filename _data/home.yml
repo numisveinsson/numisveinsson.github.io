@@ -6,6 +6,20 @@ education:
   - { degree: Ph.D. Mechanical Engineering, place: "UC Berkeley, 2025" }
   - { degree: B.S. Mechanical Engineering, place: "University of Iceland, 2019" }
 
+# Newest paper, shown with its video right after the hero. Delete this block to hide the section.
+spotlight:
+  label: New paper
+  meta: Cardiovascular Engineering and Technology · 2026
+  title: "MIROS: from medical images to blood flow simulation in minutes"
+  text: An automated workflow that builds vascular models from CT and MR images with deep learning and runs reduced-order (0D and 1D) blood flow simulations. Flow and pressure agree with manually built models to within about 1% (0D) and 2% (1D).
+  video: assets/video/miros_explainer.mp4
+  poster: assets/video/miros_explainer_poster.jpg
+  caption: A 90-second walkthrough of MIROS on an aortofemoral MR angiogram.
+  links:
+    - { label: Read the paper, url: "https://link.springer.com/epdf/10.1007/s13239-026-00868-4?sharing_token=X9P-6dZunf8shVKa-N5I3Pe4RwlQNchNByi7wbcMAY6T2RzgN4idjxU5puri412YzpcV6hZSkalSRnPxcchQG8CMA28_6V4fzwzJt6bagMwN6GgtqaKphgLZ9bAPXG0GUEAnpbcxxiKFaqZ-TGNvY9xfsoFvUCXQ72aFKVqASO8%3D", primary: true }
+    - { label: Code, url: "https://github.com/BryannGan/MIROS" }
+    - { label: About the paper, url: "/news/26_12_03_miros_journal/" }
+
 themes:
   - title: From images to anatomy
     text: Deep learning methods that construct simulation-ready vascular and cardiac models from CT and MR images, replacing time-consuming manual modeling.
@@ -40,6 +54,15 @@ model:
     - { name: Right atrium, color: "#8fb0e0" }
 
 work:
+  - meta: Cardiovascular Engineering and Technology · 2026
+    title: "MIROS: automated image-based reduced-order hemodynamic simulation"
+    text: A workflow that goes straight from a medical image to a 0D or 1D blood flow simulation, matching manually built models within 1–2%.
+    image: assets/img/publication_preview/miros_preview.png
+    alt: An MR scan, the MIROS vascular model built from it, and the reduced-order branch network
+    links:
+      - { label: Paper, url: "https://doi.org/10.1007/s13239-026-00868-4" }
+      - { label: Code, url: "https://github.com/BryannGan/MIROS" }
+      - { label: Video, url: "/news/26_12_03_miros_journal/" }
   - meta: JRSM Cardiovascular Disease · 2026
     title: "MeshGrow: simulation-ready heart and vessel models from medical images"
     text: A framework that builds combined cardiac and vascular meshes, ready for patient-specific simulation.

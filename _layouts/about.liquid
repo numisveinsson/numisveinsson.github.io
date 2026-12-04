@@ -40,6 +40,35 @@ layout: default
     </figure>
   </section>
 
+  {% if home.spotlight %}
+    {% assign spot = home.spotlight %}
+    <section class="spotlight" aria-labelledby="spotlight-title">
+      <figure class="spotlight__media">
+        <video
+          src="{{ spot.video | relative_url }}"
+          poster="{{ spot.poster | relative_url }}"
+          controls
+          preload="none"
+          playsinline
+          aria-label="{{ spot.caption | escape }}"
+        ></video>
+        {% if spot.caption %}<figcaption>{{ spot.caption }}</figcaption>{% endif %}
+      </figure>
+      <div class="spotlight__body">
+        <p class="spotlight__label">
+          <span>{{ spot.label }}</span> {{ spot.meta }}
+        </p>
+        <h2 id="spotlight-title">{{ spot.title }}</h2>
+        <p>{{ spot.text }}</p>
+        <div class="cta-row">
+          {% for link in spot.links %}
+            <a class="cta{% if link.primary %} cta--primary{% endif %}" href="{{ link.url | relative_url }}">{{ link.label }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
   <section class="hero-about">
     <div class="hero__bio">
       {{ content }}

@@ -187,6 +187,67 @@ h6,
 
 }
 
+// Newest paper, with its video, right below the hero.
+.spotlight {
+  align-items: center;
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: $radius;
+  column-gap: 2.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  margin-top: 3rem;
+  padding: 1.5rem;
+
+  &__media {
+    margin: 0;
+
+    video {
+      aspect-ratio: 16 / 9;
+      background: #000000;
+      border-radius: $radius;
+      display: block;
+      width: 100%;
+    }
+
+    figcaption {
+      color: var(--global-text-color-light);
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+    }
+  }
+
+  &__label {
+    color: var(--global-text-color-light);
+    font-size: 0.85rem;
+    margin-bottom: 0.6rem;
+
+    span {
+      color: var(--global-theme-color);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      margin-right: 0.4rem;
+      text-transform: uppercase;
+    }
+  }
+
+  h2 {
+    font-size: 1.6rem;
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+  }
+
+  &__body > p:not(.spotlight__label) {
+    font-size: 0.97rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .cta {
+    font-size: 0.9rem;
+    padding: 0.55rem 1.1rem;
+  }
+}
+
 .cta-row {
   display: flex;
   flex-wrap: wrap;
@@ -497,6 +558,17 @@ h6,
       font-size: 1.35rem;
     }
 
+  }
+
+  .spotlight {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 2rem;
+    padding: 1rem;
+    row-gap: 1.25rem;
+
+    h2 {
+      font-size: 1.35rem;
+    }
   }
 
   .theme-grid,
