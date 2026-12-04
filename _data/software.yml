@@ -22,6 +22,7 @@ tools:
     alt: A vascular model simplified step by step into a reduced-order network of vessels and junctions
     links:
       - { label: Code, url: "https://github.com/BryannGan/MIROS" }
+      - { label: Paper, url: "https://doi.org/10.1007/s13239-026-00868-4" }
   - name: SimVascular
     text: Open-source platform for patient-specific blood flow simulation. I contribute software, documentation and user support.
     image: assets/img/simvasc.png
