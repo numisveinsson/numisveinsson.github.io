@@ -185,7 +185,7 @@ _styles: |
     <p>Quality depends on what the scan is for, so each exam type needs its own checks.</p>
     <ul>
       <li><a href="{{ '/tools/ccta-contrast/' | relative_url }}">Coronary CT angiography</a>: contrast and noise in the aortic root and along the coronaries.</li>
-      <li class="sc-soon">CT pulmonary angiography: contrast in the pulmonary arteries, bolus timing and breathing motion. Planned.</li>
+      <li><a href="{{ '/tools/vessel-check/' | relative_url }}">Aorta and pulmonary CT angiography</a>: contrast, noise and edge contrast in the vessel, contrast timing, streaks and coverage, for segmentation.</li>
       <li class="sc-soon">Abdomen CT: contrast phase and liver enhancement. Planned.</li>
       <li class="sc-soon">Brain MRI: motion, ghosting and tissue contrast. Planned.</li>
     </ul>

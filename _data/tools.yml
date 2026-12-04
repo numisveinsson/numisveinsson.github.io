@@ -6,6 +6,10 @@ groups:
         url: /tools/scan-check/
         text: Check any CT or MRI scan for basic quality problems, such as missing or clipped values, empty or duplicate slices, thick or tilted slices, cut-off anatomy, noise and metal.
         needs: Any CT or MRI volume (NIfTI)
+      - name: Aorta and pulmonary CT check
+        url: /tools/vessel-check/
+        text: Check whether a contrast CT is good enough to segment the aorta or the pulmonary arteries, from contrast, noise, edge contrast, timing, streaks and coverage.
+        needs: A contrast CT of the chest or abdomen (NIfTI, MHA or NRRD) and one point in the vessel
       - name: CCTA Quality Assessment
         url: /tools/ccta-contrast/
         text: Measure aortic root attenuation, noise, SNR and CNR in one or more 2D or 3D regions, trace the coronaries to measure contrast along each vessel, and export a CSV or PDF report.
