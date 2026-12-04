@@ -3,6 +3,8 @@ tools:
     text: Deep learning framework for automated vascular segmentation and model construction from CT and MR images.
     image: assets/img/home/theme-anatomy.jpg
     alt: Aorta and iliac arteries traced automatically through an abdominal CT volume
+    logo: assets/img/seqseg/seqseg-logo-compact.svg
+    logo_dark: assets/img/seqseg/seqseg-logo-compact-dark.svg
     links:
       - { label: Try it, url: "/tools/seqseg/" }
       - { label: Code, url: "https://github.com/numisveinsson/SeqSeg" }

@@ -983,3 +983,33 @@ h6,
     background-color: var(--global-hover-color) !important;
   }
 }
+
+/* Brand logos: light/dark pair, shown per theme. Never recolor or stretch. */
+.brand-logo {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+.brand-logo--dark {
+  display: none;
+}
+
+html[data-theme="dark"] {
+  .brand-logo--light {
+    display: none;
+  }
+
+  .brand-logo--dark {
+    display: block;
+  }
+}
+
+.tool-card__logo {
+  line-height: 0;
+  margin: 0.15rem 0 0.6rem;
+}
+
+.seqseg-brand {
+  margin: 0 0 1.25rem;
+}

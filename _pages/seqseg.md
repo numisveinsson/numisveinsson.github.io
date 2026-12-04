@@ -39,6 +39,11 @@ _styles: |
 
 <p class="tools-back"><a href="{{ '/tools/' | relative_url }}">← All tools</a></p>
 
+<p class="seqseg-brand">
+  <img class="brand-logo brand-logo--light" src="{{ '/assets/img/seqseg/seqseg-logo.svg' | relative_url }}" alt="SeqSeg" width="260">
+  <img class="brand-logo brand-logo--dark" src="{{ '/assets/img/seqseg/seqseg-logo-dark.svg' | relative_url }}" alt="SeqSeg" width="260">
+</p>
+
 <div class="seqseg" id="seqseg" data-model="{{ '/assets/models/seqseg_coronary.onnx' | relative_url }}" data-example="{{ '/assets/data/seqseg_example.nii.gz' | relative_url }}" data-worker="{{ '/assets/js/seqseg-worker.js' | relative_url }}?v=2">
   <div class="seqseg-notice">
     <p>This research demo is not for clinical use and has not been validated for diagnosis or treatment.</p>

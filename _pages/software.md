@@ -14,7 +14,14 @@ nav_order: 3
         <img src="{{ tool.image | relative_url }}" alt="{{ tool.alt }}" loading="lazy">
       </div>
       <div class="tool-card__body">
-        <h2>{{ tool.name }}</h2>
+        {% if tool.logo %}
+          <h2 class="tool-card__logo">
+            <img class="brand-logo brand-logo--light" src="{{ tool.logo | relative_url }}" alt="{{ tool.name }}" width="160">
+            <img class="brand-logo brand-logo--dark" src="{{ tool.logo_dark | relative_url }}" alt="{{ tool.name }}" width="160">
+          </h2>
+        {% else %}
+          <h2>{{ tool.name }}</h2>
+        {% endif %}
         <p>{{ tool.text }}</p>
         <div class="work-item__links">
           {% for link in tool.links %}
