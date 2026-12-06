@@ -114,3 +114,4 @@ _styles: |
 
 <div id="seqseg-tracer" data-src="{{ '/assets/js/seqseg-tracer.js' | relative_url }}?v=2" hidden></div>
 <script type="module" src="{{ '/assets/js/seqseg-tool.js' | relative_url }}?v=2"></script>
+{% include example-autoload.liquid button="seqseg-example" %}

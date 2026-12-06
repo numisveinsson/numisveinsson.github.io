@@ -144,23 +144,29 @@ layout: default
       {% for group in site.data.tools.groups %}
         {% for tool in group.tools %}
           {% if tool.featured %}
-            <a class="try-card try-card--featured" href="{{ tool.url | relative_url }}">
+            <article class="try-card try-card--featured">
               <span class="try-card__tag">Deep learning, live</span>
-              <h3>{{ tool.name }}</h3>
+              <h3><a href="{{ tool.url | relative_url }}">{{ tool.name }}</a></h3>
               <p>{{ tool.short | default: tool.text }}</p>
-              <span class="try-card__go">Open tool &rarr;</span>
-            </a>
+              <div class="try-card__go">
+                <a href="{{ tool.url | relative_url }}?example">Run it on an example scan &rarr;</a>
+                <a href="{{ tool.url | relative_url }}">Use your own scan</a>
+              </div>
+            </article>
           {% endif %}
         {% endfor %}
       {% endfor %}
       {% for group in site.data.tools.groups %}
         {% for tool in group.tools %}
           {% unless tool.featured %}
-            <a class="try-card" href="{{ tool.url | relative_url }}">
-              <h3>{{ tool.name }}</h3>
+            <article class="try-card">
+              <h3><a href="{{ tool.url | relative_url }}">{{ tool.name }}</a></h3>
               <p>{{ tool.short | default: tool.text }}</p>
-              <span class="try-card__go">Open tool &rarr;</span>
-            </a>
+              <div class="try-card__go">
+                <a href="{{ tool.url | relative_url }}?example">Try the example &rarr;</a>
+                <a href="{{ tool.url | relative_url }}">Open tool</a>
+              </div>
+            </article>
           {% endunless %}
         {% endfor %}
       {% endfor %}

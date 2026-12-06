@@ -1,0 +1,15 @@
+{% comment %}
+  Opens a tool with its example scan already loading when the link carries ?example,
+  so "Try with the example" links from other pages start the demo in one click.
+  Pass the id of the tool's "Try an example scan" button: {% include example-autoload.liquid button="sc-example" %}
+{% endcomment %}
+<script>
+  window.addEventListener("load", function () {
+    if (!new URLSearchParams(window.location.search).has("example")) return;
+    var button = document.getElementById("{{ include.button }}");
+    if (button && !button.disabled) {
+      button.click();
+      button.scrollIntoView({ block: "center" });
+    }
+  });
+</script>

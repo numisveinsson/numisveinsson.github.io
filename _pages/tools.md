@@ -18,6 +18,7 @@ nav_order: 3.5
           <p class="tool-card__needs"><strong>You need:</strong> {{ tool.needs }}</p>
           <div class="work-item__links">
             <a href="{{ tool.url | relative_url }}">Open tool</a>
+            <a href="{{ tool.url | relative_url }}?example">Try the example scan</a>
           </div>
         </div>
       </article>

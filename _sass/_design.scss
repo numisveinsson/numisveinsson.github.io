@@ -496,6 +496,10 @@ h6,
   h3 {
     font-size: 1.05rem;
     margin: 0;
+
+    a {
+      color: inherit;
+    }
   }
 
   p {
@@ -506,18 +510,21 @@ h6,
   }
 
   &:hover,
-  &:focus-visible {
+  &:focus-within {
     border-color: var(--global-theme-color);
-    color: var(--global-text-color);
-    text-decoration: none;
     transform: translateY(-2px);
   }
 }
 
 .try-card__go {
-  color: var(--global-theme-color);
+  display: flex;
+  flex-wrap: wrap;
   font-size: 0.9rem;
-  font-weight: 600;
+  gap: 0.25rem 1rem;
+
+  a:first-child {
+    font-weight: 600;
+  }
 }
 
 .try-card__tag {
@@ -570,7 +577,7 @@ h6,
     transition: none;
 
     &:hover,
-    &:focus-visible {
+    &:focus-within {
       transform: none;
     }
   }
