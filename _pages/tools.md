@@ -14,6 +14,7 @@ og_image_alt: "Vascular models produced by SeqSeg"
   <a href="#browser">Run in your browser</a>
   <a href="#software">Install and code</a>
   <a href="{{ '/projects/' | relative_url }}">Projects and coursework</a>
+  <a href="{{ '/guides/' | relative_url }}">Research workflow</a>
 </nav>
 
 <section id="browser" aria-labelledby="browser-title">

@@ -1,0 +1,117 @@
+# Stages of the research workflow map at /guides/.
+# Each resource is a tool (url) or a blog post (post: its slug, from the file name without the date).
+stages:
+  - id: question
+    name: Find a question
+    goal: Choose a problem that matters to someone and that you can make progress on in months, not years.
+    do:
+      - Write the question in one sentence, and the result that would answer it.
+      - Ask who would use the answer, and what they do today without it.
+      - Talk it through with your advisor and one person outside your group before you commit.
+    resources:
+      - post: phd-application-guide
+        note: Choosing an advisor, a project and a program
+      - post: surviving-first-year-grad-school
+        note: Lessons on research, coursework and wellbeing
+
+  - id: read
+    name: Read the field
+    goal: Know what has been tried, what works, and where the gap is, without reading everything.
+    do:
+      - Survey many papers quickly and read only a few in depth.
+      - Keep one note per paper, with what it claims and the evidence.
+      - Follow references backwards, and citations forwards, from the two or three best papers.
+    resources:
+      - tool: /tools/read-a-paper/
+        name: Read a paper in three passes
+        note: Timed prompts for each pass, and notes as Markdown
+
+  - id: plan
+    name: Plan the study
+    goal: Decide how you will measure success before you see any results.
+    do:
+      - Fix the metrics, the baselines and the test set first, and write them down.
+      - Work out how many test cases you need to see the effect you care about.
+      - Split data by patient, and keep the test set locked until the end.
+    resources:
+      - tool: /tools/test-set-size/
+        name: Test set size calculator
+        note: Confidence intervals and paired comparisons for Dice scores
+
+  - id: setup
+    name: Set up your tools
+    goal: A working environment that you, and anyone after you, can rebuild from scratch.
+    do:
+      - Use one environment per project, with pinned versions.
+      - Put code under version control from the first day, and commit small changes often.
+      - Keep data, code and results in separate folders, and never edit raw data by hand.
+    resources:
+      - post: conda
+        note: Setting up a Python environment with conda
+      - post: git
+        note: Managing code with Git
+      - post: github
+        note: Working with GitHub
+      - post: py_pckgs
+        note: The Python packages I use most
+
+  - id: data
+    name: Get and check the data
+    goal: Know what is in your data, and catch bad scans before they reach a model.
+    do:
+      - Check every scan for quality problems, and record why any were left out.
+      - Look at the images yourself, not only at summary statistics.
+      - Store metadata and provenance with the data, so every result can be traced back.
+    resources:
+      - tool: /tools/scan-check/
+        name: Scan check
+        note: Quality checks for any CT or MRI scan
+      - tool: /tools/vessel-check/
+        name: Aorta and pulmonary CT check
+        note: Is a contrast CT good enough to segment?
+      - post: vmr
+        note: Design decisions behind a public vascular model repository
+
+  - id: build
+    name: Build and run experiments
+    goal: Results you can reproduce next month, from a single command.
+    do:
+      - Start with the simplest baseline that could work.
+      - Log every run with its settings, seed and code version.
+      - Change one thing at a time, and look at failures, not only averages.
+    resources:
+      - post: seqseg_setup
+        note: Training and running SeqSeg on a new dataset
+      - post: seqseg_pip
+        note: Installing SeqSeg as a Python package
+      - post: paraview
+        note: Visualising results in ParaView
+
+  - id: check
+    name: Check the results
+    goal: Be your own toughest reviewer before anyone else is.
+    do:
+      - Report spread and confidence intervals, and the number of patients.
+      - Compare methods with paired tests on per-patient results.
+      - Look for leakage, tuning on the test set and unfair baselines.
+    resources:
+      - tool: /tools/spot-the-flaw/
+        name: Spot the flaw
+        note: Find the eight problems in a made-up paper
+      - tool: /tools/test-set-size/
+        name: Test set size calculator
+        note: The "Can I show my method is better?" tab
+
+  - id: share
+    name: Write and share
+    goal: A paper people can understand, and code and data they can reuse.
+    do:
+      - Write the figures and the one-sentence takeaway first, then the text around them.
+      - Share code, weights and the case IDs of your splits, with a licence and a DOI.
+      - Explain the work in plain language for people outside your field.
+    resources:
+      - tool: /tools/reproducibility/
+        name: Reproducibility README builder
+        note: A README section and CITATION.cff for your code
+      - post: blurry-ct-to-simulation-ready-artery
+        note: Example of a plain-language explainer of a paper

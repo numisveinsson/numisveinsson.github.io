@@ -66,6 +66,15 @@ ninja.data = [
       },
     {%- endfor -%}
   {%- endfor -%}
+  {
+    id: "guides-research-workflow",
+    title: "Research workflow",
+    description: "A map of a research project, from the first question to shared code and data, with guides and tools for each stage: reading papers, planning a study, checking data and results, and sharing.",
+    section: "Browser tools",
+    handler: () => {
+      window.location.href = {{ '/guides/' | relative_url | jsonify }};
+    },
+  },
   {%- for tool in site.data.software.tools -%}
     {%- assign code_link = tool.links | where: 'label', 'Code' | first -%}
     {%- assign web_link = tool.links | where: 'label', 'Website' | first -%}

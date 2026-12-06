@@ -23,6 +23,8 @@ pagination:
     <h2>{{ site.blog_description }}</h2>
   </div>
 
+  <p class="tools-more"><a href="{{ '/guides/' | relative_url }}">Many of these posts are part of the research workflow, a map from first question to shared code &rarr;</a></p>
+
 {% if paginator == nil or paginator.page == 1 %}
 
   <h2 class="software-heading">Start here</h2>
