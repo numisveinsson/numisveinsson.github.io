@@ -13,7 +13,6 @@ _styles: |
   .st-frame > * { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 0.5s ease; }
   .st-frame canvas { display: block; object-fit: contain; background: #000; }
   .st-frame model-viewer { --poster-color: transparent; background: radial-gradient(circle at 50% 40%, #2a2f3a, #0b0d12 70%); }
-  .st-frame img.st-sim { object-fit: contain; background: #fff; }
   .st-chart { display: grid; align-content: center; padding: 1.25rem; background: rgba(8, 10, 14, 0.82); color: #fff; }
   .st-chart svg { width: 100%; height: auto; overflow: visible; }
   .st-chart p { margin: 0.5rem 0 0; font-size: 0.85rem; color: #cfd5df; }
@@ -53,7 +52,8 @@ _styles: |
   data-challenge="{{ '/assets/data/seqseg-challenge/challenge.json' | relative_url }}"
   data-slices="{{ '/assets/data/scan-to-simulation/slices.jpg' | relative_url }}"
   data-raw="{{ '/assets/data/scan-to-simulation/front_raw.jpg' | relative_url }}"
-  data-filtered="{{ '/assets/data/seqseg-challenge/challenge.jpg' | relative_url }}">
+  data-filtered="{{ '/assets/data/seqseg-challenge/challenge.jpg' | relative_url }}"
+  data-zerod="{{ '/assets/data/scan-to-simulation/miros_0d.json' | relative_url }}">
 
   <div class="st-visual" aria-hidden="true">
     <div class="st-frame">
@@ -67,7 +67,6 @@ _styles: |
         </svg>
         <p>Blood flow into the aorta over one heartbeat, the inflow used for this model.</p>
       </div>
-      <img class="st-sim st-off" id="st-sim" src="{{ '/assets/img/home/theme-twins.jpg' | relative_url }}" alt="" loading="lazy">
       <span class="st-label" id="st-label"></span>
     </div>
     <div class="st-dots" id="st-dots"></div>
@@ -137,16 +136,22 @@ _styles: |
     <section class="st-step" data-view="physics">
       <div class="st-card">
         <span class="st-num">7 · Set-up</span>
-        <h2>A mesh and boundary conditions</h2>
-        <p>For a simulation, the inside of the model is filled with a mesh, here 3.8 million small tetrahedra. Each opening then needs a condition. Blood enters the aorta in pulses, about 5 litres a minute with one beat a second. The aortic outlet gets a three-element model of the arteries downstream, and each of the 24 coronary outlets gets a coronary model that includes the squeeze of the heart muscle as it contracts.</p>
+        <h2>From a 3D model to a 0D model</h2>
+        <p>A full 3D simulation of this model would fill it with a mesh of 3.8 million tetrahedra and take hours on a cluster. For pressure and flow along the vessels, a reduced-order <strong>0D model</strong> is often enough: <a href="https://github.com/BryannGan/MIROS">MIROS</a> cuts the centerlines into 180 short segments and turns each into a resistor, a capacitor and an inductor, like an electrical circuit.</p>
+        <p>Blood enters the aortic root in pulses, about 5 litres a minute with one beat a second. Each of the 25 outlets gets a three-element model of the vessels beyond it, which MIROS tunes until the aortic root pressure is about 120/80 mmHg and the coronary arteries receive 4% of the flow, shared by their size.</p>
       </div>
     </section>
 
     <section class="st-step" data-view="simulate">
       <div class="st-card">
         <span class="st-num">8 · Simulation</span>
-        <h2>Solving for blood flow</h2>
-        <p>A solver then computes the blood pressure and velocity at every point of the mesh, at a thousand time steps per heartbeat. The picture shows simulated flow streamlines in another patient's heart and aorta, from my work on <a href="{{ '/research/' | relative_url }}">digital twins</a>.</p>
+        <h2>Pressure through a heartbeat</h2>
+        <p>This is the result for this patient. Colour shows blood pressure along every vessel as the heart beats, here slowed down three times. Pressure rises in all vessels as the heart pumps, and drops a little along each artery toward its end.</p>
+        <p>The whole pipeline, from surface to tuned results, took 45 seconds on a laptop; the simulation itself took under a second. One limit to keep in mind: these outlet models leave out the squeeze of the beating heart muscle on its arteries, so in this simulation coronary flow peaks during the beat, while in a real heart it peaks between beats.</p>
+        <div class="st-links">
+          <a href="https://doi.org/10.1007/s13239-026-00868-4">The MIROS paper</a>
+          <a href="https://github.com/BryannGan/MIROS">MIROS code</a>
+        </div>
       </div>
     </section>
 
@@ -160,10 +165,10 @@ _styles: |
           <a href="{{ '/tools/seqseg/' | relative_url }}">Try SeqSeg on a scan</a>
           <a href="{{ '/publications/' | relative_url }}">Publications</a>
         </div>
-        <p class="st-credit">Scan, centerlines and model: case 0066_H_CORO_H of the <a href="https://www.vascularmodel.com">Vascular Model Repository</a> (Wilson, Ortiz and Johnson, J. Med. Devices 7(4), 2013), provided for research and development use; see its <a href="{{ '/assets/data/seqseg_example_LICENSE.txt' | relative_url }}">license</a>. The data was provided in whole or in part with Federal funds from the National Library of Medicine under Grant No. R01LM013120, and the National Heart, Lung, and Blood Institute, National Institutes of Health, Department of Health and Human Services, under Contract No. HHSN268201100035C. The 3D model shown is a simplified version of the repository's surface.</p>
+        <p class="st-credit">Scan, centerlines and model: case 0066_H_CORO_H of the <a href="https://www.vascularmodel.com">Vascular Model Repository</a> (Wilson, Ortiz and Johnson, J. Med. Devices 7(4), 2013), provided for research and development use; see its <a href="{{ '/assets/data/seqseg_example_LICENSE.txt' | relative_url }}">license</a>. The data was provided in whole or in part with Federal funds from the National Library of Medicine under Grant No. R01LM013120, and the National Heart, Lung, and Blood Institute, National Institutes of Health, Department of Health and Human Services, under Contract No. HHSN268201100035C. The 3D model shown is a simplified version of the repository's surface. The 0D simulation was run with <a href="https://github.com/BryannGan/MIROS">MIROS</a> on the repository's surface with its caps opened, the repository's inflow for this case, outlet models tuned to 120/80 mmHg at the aortic root, and 4% of the inflow to the coronary arteries, split between the outlets in proportion to radius cubed (Murray's law). These targets are typical values, not this patient's measurements.</p>
       </div>
     </section>
   </div>
 </div>
 
-<script src="{{ '/assets/js/scan-to-simulation.js' | relative_url }}?v=2"></script>
+<script src="{{ '/assets/js/scan-to-simulation.js' | relative_url }}?v=4"></script>

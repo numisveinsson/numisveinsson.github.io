@@ -9,7 +9,6 @@
   const ctx = canvas.getContext("2d");
   const model = $("model");
   const chart = $("chart");
-  const sim = $("sim");
   const label = $("label");
   const sections = Array.from(root.querySelectorAll(".st-step"));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -21,6 +20,13 @@
   let progress = 0;
   let fade = 0; // for the raw -> filtered blend
   let queued = false;
+  let zeroD = null; // MIROS 0D results for this patient, loaded when close
+  let zeroDLoading = false;
+  let beat = 0; // position in the heartbeat, 0 to 1
+  let beatRunning = false;
+  let beatLast = 0;
+  let currentView = "";
+  let currentP = 0;
 
   function load(src) {
     return new Promise((resolve) => {
@@ -136,6 +142,142 @@
     label.textContent = "Expert centerlines · width = radius";
   }
 
+  // ---- The 0D simulation ------------------------------------------------------------
+  const P_MIN = 70,
+    P_MAX = 125;
+  // Blue (low) through yellow to red (high).
+  const STOPS = [
+    [0, [49, 54, 149]],
+    [0.25, [69, 117, 180]],
+    [0.45, [116, 173, 209]],
+    [0.6, [254, 224, 144]],
+    [0.8, [244, 109, 67]],
+    [1, [165, 0, 38]],
+  ];
+  function color(p) {
+    const t = Math.min(1, Math.max(0, (p - P_MIN) / (P_MAX - P_MIN)));
+    for (let i = 1; i < STOPS.length; i++) {
+      if (t <= STOPS[i][0]) {
+        const [t0, a] = STOPS[i - 1],
+          [t1, b] = STOPS[i],
+          f = (t - t0) / (t1 - t0);
+        return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(",")})`;
+      }
+    }
+    return "rgb(165,0,38)";
+  }
+
+  function loadZeroD() {
+    if (zeroDLoading) return;
+    zeroDLoading = true;
+    fetch(root.dataset.zerod)
+      .then((r) => r.json())
+      .then((d) => {
+        zeroD = d;
+        if (currentView === "simulate") show("simulate", currentP);
+      });
+  }
+
+  // Pressure at a point: between the inlet and outlet pressure of its segment, at the
+  // current moment of the heartbeat.
+  function pressureAt(seg, frac, ti, tf) {
+    const s = zeroD.segments[seg],
+      n = s[0].length;
+    const j = (ti + 1) % n;
+    const pin = s[0][ti] + (s[0][j] - s[0][ti]) * tf,
+      pout = s[1][ti] + (s[1][j] - s[1][ti]) * tf;
+    return pin + (pout - pin) * frac;
+  }
+
+  function drawZeroD() {
+    drawFront("filtered", 0.25);
+    if (!zeroD) {
+      label.textContent = "Loading the simulation...";
+      return;
+    }
+    const n = zeroD.t.length;
+    const x = beat * n,
+      ti = Math.floor(x) % n,
+      tf = x - Math.floor(x);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    const lines = zeroD.branches.slice().sort((a, b) => b[0][2] - a[0][2]);
+    for (const line of lines) {
+      for (let i = 1; i < line.length; i++) {
+        const a = line[i - 1],
+          b = line[i];
+        ctx.strokeStyle = color(pressureAt(b[3], b[4], ti, tf));
+        ctx.lineWidth = Math.max(2.5, a[2] + b[2]);
+        ctx.beginPath();
+        ctx.moveTo(a[0], a[1]);
+        ctx.lineTo(b[0], b[1]);
+        ctx.stroke();
+      }
+    }
+    for (const j of zeroD.junctions) {
+      ctx.fillStyle = color(pressureAt(j[3], j[4], ti, tf));
+      ctx.beginPath();
+      ctx.arc(j[0], j[1], Math.max(1.25, j[2]), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // Inset: pressure at the aortic root over the beat, and a colour scale.
+    const W = canvas.width;
+    // Top right, where no vessel runs in this view.
+    const bx = W - 240,
+      by = 10,
+      bw = 230,
+      bh = 130;
+    ctx.fillStyle = "rgba(0,0,0,0.7)";
+    ctx.fillRect(bx, by, bw, bh);
+    const root = zeroD.segments[0][0];
+    const X = (k) => bx + 14 + (k / (n - 1)) * (bw - 28),
+      Y = (p) => by + 22 + (1 - (p - P_MIN) / (P_MAX - P_MIN)) * (bh - 62);
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    root.forEach((p, k) => (k ? ctx.lineTo(X(k), Y(p)) : ctx.moveTo(X(k), Y(p))));
+    ctx.stroke();
+    const pNow = pressureAt(0, 0, ti, tf);
+    ctx.fillStyle = color(pNow);
+    ctx.strokeStyle = "#000";
+    ctx.beginPath();
+    ctx.arc(X(ti + tf), Y(pNow), 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = "#fff";
+    ctx.font = "600 15px system-ui, sans-serif";
+    ctx.fillText(`Aortic root  ${pNow.toFixed(0)} mmHg`, bx + 12, by + 17);
+    for (let i = 0; i <= 40; i++) {
+      ctx.fillStyle = color(P_MIN + ((P_MAX - P_MIN) * i) / 40);
+      ctx.fillRect(bx + 14 + ((bw - 28) * i) / 41, by + bh - 30, (bw - 28) / 41 + 1, 10);
+    }
+    ctx.fillStyle = "#ddd";
+    ctx.font = "13px system-ui, sans-serif";
+    ctx.fillText(`${P_MIN}`, bx + 14, by + bh - 6);
+    ctx.textAlign = "right";
+    ctx.fillText(`${P_MAX} mmHg`, bx + bw - 14, by + bh - 6);
+    ctx.textAlign = "left";
+    label.textContent = `MIROS 0D simulation · t = ${(beat).toFixed(2)} s of a 1 s beat`;
+  }
+
+  // The heartbeat plays at a third of real speed while the simulation is on screen.
+  function runBeat() {
+    if (beatRunning || reduceMotion) return;
+    beatRunning = true;
+    beatLast = performance.now();
+    requestAnimationFrame(function frame(now) {
+      if (currentView !== "simulate") {
+        beatRunning = false;
+        return;
+      }
+      beat = (beat + (now - beatLast) / 3000) % 1;
+      beatLast = now;
+      clear();
+      drawZeroD();
+      requestAnimationFrame(frame);
+    });
+  }
+
   // ---- The chart ----------------------------------------------------------------------
   let chartReady = false;
   const CH = { x0: 40, x1: 312, y0: 160, y1: 12 };
@@ -211,13 +353,13 @@
 
   // ---- Showing a view -----------------------------------------------------------------
   function show(view, p) {
-    const onCanvas = ["slices", "raw", "filtered", "trace", "tree"].includes(view);
+    currentView = view;
+    currentP = p;
+    const onCanvas = ["slices", "raw", "filtered", "trace", "tree", "simulate"].includes(view);
     canvas.classList.toggle("st-off", !onCanvas);
     model.classList.toggle("st-off", !(view === "model" || view === "physics"));
     chart.classList.toggle("st-off", view !== "physics");
-    sim.classList.toggle("st-off", view !== "simulate");
     if (view === "model" || view === "physics") label.textContent = view === "model" ? "Drag to turn" : "";
-    if (view === "simulate") label.textContent = "Another patient · from my digital twin work";
     if (!story) return;
     if (onCanvas) {
       clear();
@@ -233,6 +375,12 @@
         label.textContent = "After the filter";
       } else if (view === "trace") drawTrace(p);
       else if (view === "tree") drawTree(reduceMotion ? 1 : Math.min(1, p * 1.4));
+      else if (view === "simulate") {
+        // With reduced motion, scrolling moves through the beat instead of it playing.
+        if (reduceMotion) beat = Math.min(0.99, p);
+        drawZeroD();
+        runBeat();
+      }
     }
     if (view === "physics") {
       buildChart();
@@ -260,6 +408,7 @@
       Array.from(dots.children).forEach((d, i) => d.classList.toggle("is-on", unique[i] === view));
     }
     if (["model", "physics", "tree"].includes(view)) loadModel();
+    if (["physics", "simulate", "model"].includes(view)) loadZeroD();
     show(view, p);
   }
 
