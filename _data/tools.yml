@@ -39,3 +39,11 @@ groups:
         text: Answer a few questions about your code, data and experiments, and get the "Reproducing the results" section of a README and a CITATION.cff file, with a checklist of what a reader would still have to guess.
         short: Write the "Reproducing the results" README section and a CITATION.cff for your paper's code, with a checklist of gaps.
         needs: Nothing to upload. Details of your code, data and experiments
+  - name: Practise research skills
+    tools:
+      - name: Spot the flaw
+        url: /tools/spot-the-flaw/
+        no_example: true
+        text: Review a short made-up segmentation paper with eight planted problems, such as data leakage, tuning on the test set and the wrong statistical test. Click the sentences you would question, then see what you found and how to fix each one.
+        short: A five-minute peer review exercise. Find the eight problems planted in a made-up segmentation paper.
+        needs: Nothing. About five minutes
