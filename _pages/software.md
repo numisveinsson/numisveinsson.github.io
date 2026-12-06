@@ -5,6 +5,8 @@ permalink: /software/
 description: Open tools, data and research projects from my work in computational medicine.
 nav: true
 nav_order: 3
+og_image: assets/img/cardiac_combo.png
+og_image_alt: "A combined heart and vessel model built by MeshGrow"
 ---
 
 <div class="tool-grid">

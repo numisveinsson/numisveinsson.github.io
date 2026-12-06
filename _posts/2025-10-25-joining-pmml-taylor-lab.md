@@ -19,6 +19,8 @@ toc:
   - name: A New Chapter
   - name: The Lab
   - name: What I'll Be Working On
+og_image: assets/img/lab_photo/Center_for_Comp_Med_Spring_2026-3.JPG
+og_image_alt: "The Center for Computational Medicine, spring 2026"
 ---
 
 ## A New Chapter

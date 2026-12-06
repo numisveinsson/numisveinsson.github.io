@@ -27,6 +27,8 @@ toc:
   - name: What Actually Worked
   - name: What's Still Rough
   - name: Try It Yourself
+og_image: assets/img/ct_2_model_post/manual_vs_DL_modeling_compare.png
+og_image_alt: "Manual and deep learning vascular modeling compared"
 ---
 
 ## Why This Is Hard

@@ -4,6 +4,8 @@ title: "New Paper Published: MeshGrow in JRSM Cardiovascular Disease"
 date: 2026-07-11 09:00:00-0500
 inline: false
 related_posts: false
+og_image: assets/img/cardiac_combo.png
+og_image_alt: "A combined heart and vessel model built by MeshGrow"
 ---
 
 :tada: **Big news!** Our paper, **_MeshGrow: Integrated framework for simulation-ready cardiac and vascular mesh construction from medical imaging_**, is now out — **open access** — in _JRSM Cardiovascular Disease_! :star: :heart:

@@ -23,6 +23,8 @@ authors:
 toc:
   - name: Pip Installation
   - name: Tutorial
+og_image: assets/img/home/work-seqseg.jpg
+og_image_alt: "Vascular models produced by SeqSeg"
 ---
 
 ## 1. Pip Installation

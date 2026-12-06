@@ -22,6 +22,8 @@ toc:
   - name: What We Found
   - name: Why This Matters
   - name: Read the Paper
+og_image: assets/img/cardiac_combo.png
+og_image_alt: "A combined heart and vessel model built by MeshGrow"
 ---
 
 ## The Problem

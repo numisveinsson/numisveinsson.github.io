@@ -35,6 +35,8 @@ _styles: |
   .seqseg [hidden] { display: none !important; }
   .seqseg-example { margin: -0.5rem 0 0; text-align: center; color: var(--global-text-color-light); }
   .seqseg-credit { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--global-text-color-light); }
+og_image: assets/img/home/work-seqseg.jpg
+og_image_alt: "Vascular models produced by SeqSeg"
 ---
 
 <p class="tools-back"><a href="{{ '/tools/' | relative_url }}">← All tools</a></p>

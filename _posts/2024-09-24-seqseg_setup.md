@@ -25,6 +25,8 @@ toc:
   - name: Data Preprocessing (for Training)
   - name: Training
   - name: Inference
+og_image: assets/img/home/work-seqseg.jpg
+og_image_alt: "Vascular models produced by SeqSeg"
 ---
 
 ## 1. Data Preparation and Structure

@@ -5,6 +5,8 @@ permalink: /tools/
 description: Research tools for medical images and study planning that run in your browser. Your data stays on your computer and is never uploaded.
 nav: true
 nav_order: 3.5
+og_image: assets/img/home/work-seqseg.jpg
+og_image_alt: "Vascular models produced by SeqSeg"
 ---
 
 {% for group in site.data.tools.groups %}

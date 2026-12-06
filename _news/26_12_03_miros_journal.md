@@ -4,6 +4,8 @@ title: "New Paper Published: MIROS in Cardiovascular Engineering and Technology"
 date: 2026-12-03 09:00:00-0800
 inline: false
 related_posts: false
+og_image: assets/video/miros_explainer_poster.jpg
+og_image_alt: "MIROS explainer video"
 ---
 
 :tada: Our paper, **_MIROS: An Automated Workflow for Image-based Reduced-Order Hemodynamic Simulation from Medical Images_**, is now out in _Cardiovascular Engineering and Technology_! :star:

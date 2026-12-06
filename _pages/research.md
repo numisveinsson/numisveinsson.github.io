@@ -5,6 +5,8 @@ title: Research
 description: Computational modeling, artificial intelligence and medical imaging for cardiovascular and respiratory medicine.
 nav: true
 nav_order: 1
+og_image: assets/img/home/theme-anatomy.jpg
+og_image_alt: "Aorta and iliac arteries traced automatically through an abdominal CT volume"
 ---
 
 My research sits at the intersection of computational modeling, artificial intelligence and medical imaging. I develop automated methods that change how patient-specific models are built and simulated, with the goal of making high-fidelity cardiovascular simulation more accessible, scalable and clinically relevant.
