@@ -25,7 +25,7 @@ groups:
         url: /tools/seqseg/
         text: Trace a coronary artery from a single seed point with a browser version of SeqSeg.
         needs: A coronary CT angiogram (NIfTI) and one seed point
-  - name: Plan a study
+  - name: Plan and share a study
     tools:
       - name: Test set size calculator
         url: /tools/test-set-size/
@@ -33,3 +33,9 @@ groups:
         text: Work out how precise a mean Dice score will be, how many test cases a study needs (its sample size), and how many it takes to show that one method beats another. Paste scores from a pilot run to estimate the spread.
         short: How many test cases does your segmentation study need? Get the confidence interval, test set size, or paired comparison power.
         needs: Nothing to upload. A rough idea of how much your scores vary, or a few pilot scores to paste
+      - name: Reproducibility README builder
+        url: /tools/reproducibility/
+        no_example: true
+        text: Answer a few questions about your code, data and experiments, and get the "Reproducing the results" section of a README and a CITATION.cff file, with a checklist of what a reader would still have to guess.
+        short: Write the "Reproducing the results" README section and a CITATION.cff for your paper's code, with a checklist of gaps.
+        needs: Nothing to upload. Details of your code, data and experiments
