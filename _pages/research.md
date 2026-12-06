@@ -67,7 +67,7 @@ This work is carried out in collaboration with the Cardiovascular Biomechanics C
 
 ## Open science
 
-Research tools only help if others can use them. I release my methods as [open-source software]({{ '/software/' | relative_url }}), contribute to the [SimVascular](https://simvascular.github.io) platform, and have co-organized SimVascular tutorials at CMBBE 2025 and ASME SB3C 2025. I also contribute to the [Vascular Model Repository](https://www.vascularmodel.com), a public resource for sharing high-quality vascular data and models.
+Research tools only help if others can use them. I release my methods as [open-source software]({{ '/tools/#software' | relative_url }}), contribute to the [SimVascular](https://simvascular.github.io) platform, and have co-organized SimVascular tutorials at CMBBE 2025 and ASME SB3C 2025. I also contribute to the [Vascular Model Repository](https://www.vascularmodel.com), a public resource for sharing high-quality vascular data and models.
 
 ## Where this is going
 

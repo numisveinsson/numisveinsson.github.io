@@ -756,7 +756,9 @@ h6,
     padding: 0.3rem;
   }
 
-  h2 {
+  h2,
+  h3,
+  h4 {
     font-size: 1.2rem;
     margin-bottom: 0.3rem;
   }
@@ -770,7 +772,9 @@ h6,
 .tool-card--plain {
   grid-template-columns: minmax(0, 1fr);
 
-  h2 a {
+  h2 a,
+  h3 a,
+  h4 a {
     color: inherit;
   }
 
@@ -778,6 +782,39 @@ h6,
     color: var(--global-text-color-light);
     font-size: 0.9rem;
   }
+}
+
+// The combined Tools page: two sections, each with a large title.
+.tools-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.95rem;
+  margin: -0.5rem 0 1rem;
+}
+
+.tools-section-title {
+  font-size: 2rem;
+  margin: 3rem 0 0.4rem;
+}
+
+// Keep in-page anchors clear of the fixed navbar.
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+section:first-of-type > .tools-section-title {
+  margin-top: 1.5rem;
+}
+
+.tools-section-lead {
+  color: var(--global-text-color-light);
+  margin-bottom: 0;
+}
+
+.tools-more {
+  font-weight: 600;
+  margin-top: 2.5rem;
 }
 
 .tools-back {

@@ -2,8 +2,8 @@
 layout: page
 title: Software
 permalink: /repositories/
-redirect: /software/
+redirect: /tools/#software
 sitemap: false
 ---
 
-This page has moved to [Software]({{ '/software/' | relative_url }}).
+This page has moved to [Tools and software]({{ '/tools/#software' | relative_url }}).

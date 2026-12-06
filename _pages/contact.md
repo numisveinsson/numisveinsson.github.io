@@ -16,7 +16,7 @@ description: I'm glad to hear from researchers, clinicians, students and people 
 </section>
 <section>
 <h2>Speaking and tools</h2>
-<p>Reach out about talks and workshops, or about using <a href="{{ '/software/' | relative_url }}">SeqSeg, MeshGrow and related software</a> in your own work.</p>
+<p>Reach out about talks and workshops, or about using <a href="{{ '/tools/#software' | relative_url }}">SeqSeg, MeshGrow and related software</a> in your own work.</p>
 </section>
 </div>
 
