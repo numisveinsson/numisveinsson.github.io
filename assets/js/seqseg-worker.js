@@ -55,9 +55,21 @@ self.onmessage = async ({ data }) => {
     // the module stays loaded between traces.
     defaultBranchSteps ??= CONFIG.maxStepsBranch;
     CONFIG.maxStepsBranch = data.maxStepsBranch ?? defaultBranchSteps;
-    const result = await trace(ort, session, data.volume, data.seed, data.steps, (event) => {
-      if (!event.stopped) self.postMessage({ type: "step" });
-    });
+    // With explain set, every step, and every failed attempt, is sent with what the tracer saw.
+    const result = await trace(
+      ort,
+      session,
+      data.volume,
+      data.seed,
+      data.steps,
+      (event) => {
+        if (data.explain) {
+          const v = event.detail?.view;
+          self.postMessage({ type: "step", event }, v ? [v.image.buffer, v.prob.buffer, v.mask.buffer] : []);
+        } else if (!event.stopped) self.postMessage({ type: "step" });
+      },
+      { detail: Boolean(data.explain) }
+    );
     // Each step as a line from where it started to where it ended, as [x, y, z, radius] in LPS mm.
     const lines = result.steps.map((st) => [[...st.old, st.oldR], [...st.point, st.radius]]);
     self.postMessage({ type: "done", seg: result.seg, steps: result.steps.length, lines }, [result.seg.buffer]);

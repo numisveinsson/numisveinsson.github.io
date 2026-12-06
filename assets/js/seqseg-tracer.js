@@ -468,7 +468,25 @@ function extract(vol, index, s) {
   return out;
 }
 
-export async function trace(ort, session, vol, seeds, maxSteps, onStep) {
+// For explaining a step: the box's image, prediction and kept vessel, each projected along
+// the volume's second axis (front to back in most scans), as maximum intensity projections.
+function projectBox(img, prob, mask, [nx, ny, nz]) {
+  const n2 = nx * nz,
+    image = new Float32Array(n2).fill(-Infinity),
+    p = new Float32Array(n2),
+    m = new Uint8Array(n2);
+  for (let z = 0, n = 0; z < nz; z++)
+    for (let y = 0; y < ny; y++)
+      for (let x = 0; x < nx; x++, n++) {
+        const o = x + nx * z;
+        if (img[n] > image[o]) image[o] = img[n];
+        if (prob[n] > p[o]) p[o] = prob[n];
+        if (mask[n]) m[o] = 1;
+      }
+  return { size: [nx, nz], image, prob: p, mask: m };
+}
+
+export async function trace(ort, session, vol, seeds, maxSteps, onStep, options = {}) {
   const makeStep = (oldP, oldR, p, r) => ({ old: oldP, oldR, point: p, radius: r, tangent: unit(sub(p, oldP)) });
   const list = Array.isArray(seeds) ? seeds : [seeds];
   const initial = list.map((s) => makeStep(s.start, s.radius, s.direction, s.radius)),
@@ -501,14 +519,15 @@ export async function trace(ort, session, vol, seeds, maxSteps, onStep) {
         go = true,
         box,
         prob,
-        bin;
+        bin,
+        img;
       while (perc > CONFIG.maxPercEnlarge && go) {
         if (mag >= CONFIG.maxMag) {
           mag = 1;
           go = false;
         }
         box = mapToImage(st.point, st.radius * mag, CONFIG.ratio, vol);
-        const img = extract(vol, box.index, box.sizeX);
+        img = extract(vol, box.index, box.sizeX);
         prob = await predict(ort, session, img, [box.sizeX[2], box.sizeX[1], box.sizeX[0]], [sp[2], sp[1], sp[0]], stats);
         bin = prob.map((p) => (p > 0.5 ? 1 : 0));
         perc = bin.reduce((a, b) => a + b, 0) / bin.length;
@@ -632,7 +651,19 @@ export async function trace(ort, session, vol, seeds, maxSteps, onStep) {
           }
       stats.geo = (stats.geo ?? 0) + performance.now() - tn;
       steps.push(st);
-      onStep?.({ i, point: st.point, radius: st.radius, size: s, caps: caps.length, branches: found.length, perc, ms: performance.now() - t0 });
+      const event = { i, point: st.point, radius: st.radius, size: s, caps: caps.length, branches: found.length, perc, ms: performance.now() - t0 };
+      if (options.detail) {
+        const at = (p) => toIndex(vol, p);
+        event.detail = {
+          box: { index: box.index, size: s },
+          view: projectBox(img, prob, mask, s),
+          point: at(st.point),
+          old: at(st.old),
+          caps: caps.map((cap) => at(cap.centre)),
+          next: found.map((f) => ({ point: at(f.p), radius: f.r })),
+        };
+      }
+      onStep?.(event);
       if (box.border) {
         const [gx0, gy0, gz0] = vol.size;
         for (let z = 0, n = 0; z < nz; z++)

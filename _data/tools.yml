@@ -16,6 +16,13 @@ groups:
         text: Race SeqSeg along a coronary artery. Click along the left anterior descending artery in a real coronary CT, get scored against an expert reference, then watch a replay of how the neural network traced the same vessel, step by step.
         short: Click along a coronary artery against the clock, then watch how SeqSeg traced it.
         needs: Nothing. A mouse or a finger, and about a minute
+      - name: How SeqSeg traces a vessel
+        url: /tools/seqseg/how-it-works/
+        cta: Watch it work
+        no_example: true
+        text: "Watch SeqSeg trace a coronary artery live in your browser, slowed down so you can follow each step: the box it cuts, what its neural network predicts, where the vessel leaves the box, and where it steps next."
+        short: Watch SeqSeg trace an artery live, one box at a time, with each step explained.
+        needs: Nothing. Downloads about 3 MB
   - name: Check image quality
     tools:
       - name: Scan check

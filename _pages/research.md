@@ -9,6 +9,8 @@ og_image: assets/img/home/theme-anatomy.jpg
 og_image_alt: "Aorta and iliac arteries traced automatically through an abdominal CT volume"
 ---
 
+<p class="research-story"><a href="{{ '/research/scan-to-simulation/' | relative_url }}"><strong>From scan to simulation:</strong> scroll through how one coronary CT becomes a model ready for a blood flow simulation →</a></p>
+
 My research sits at the intersection of computational modeling, artificial intelligence and medical imaging. I develop automated methods that change how patient-specific models are built and simulated, with the goal of making high-fidelity cardiovascular simulation more accessible, scalable and clinically relevant.
 
 ## From images to anatomy

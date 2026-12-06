@@ -75,6 +75,24 @@ ninja.data = [
       window.location.href = {{ '/guides/' | relative_url | jsonify }};
     },
   },
+  {
+    id: "story-scan-to-simulation",
+    title: "From scan to simulation",
+    description: "Scroll through how one coronary CT scan becomes a 3D model ready for a blood flow simulation: slices, filtering, SeqSeg tracing, centerlines, the model and the simulation set-up.",
+    section: "Research",
+    handler: () => {
+      window.location.href = {{ '/research/scan-to-simulation/' | relative_url | jsonify }};
+    },
+  },
+  {
+    id: "tool-seqseg-how-it-works",
+    title: "How SeqSeg traces a vessel",
+    description: "Watch SeqSeg trace a coronary artery live in your browser, one box at a time: the box, the network's prediction, the exits and the next point.",
+    section: "Browser tools",
+    handler: () => {
+      window.location.href = {{ '/tools/seqseg/how-it-works/' | relative_url | jsonify }};
+    },
+  },
   {%- for tool in site.data.software.tools -%}
     {%- assign code_link = tool.links | where: 'label', 'Code' | first -%}
     {%- assign web_link = tool.links | where: 'label', 'Website' | first -%}

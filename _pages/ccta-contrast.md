@@ -123,7 +123,7 @@ _styles: |
 
 <p class="tools-back"><a href="{{ '/tools/' | relative_url }}">← All tools</a></p>
 
-<div class="seqseg" id="snr" data-example="{{ '/assets/data/seqseg_example.nii.gz' | relative_url }}" data-core="{{ '/assets/js/iqa-core.js' | relative_url }}?v=8" data-model="{{ '/assets/models/seqseg_coronary.onnx' | relative_url }}" data-worker="{{ '/assets/js/seqseg-worker.js' | relative_url }}?v=4" data-tracer="{{ '/assets/js/seqseg-tracer.js' | relative_url }}?v=2" data-dcm2niix="{{ '/assets/js/dcm2niix/index.jpeg.js' | relative_url }}">
+<div class="seqseg" id="snr" data-example="{{ '/assets/data/seqseg_example.nii.gz' | relative_url }}" data-core="{{ '/assets/js/iqa-core.js' | relative_url }}?v=8" data-model="{{ '/assets/models/seqseg_coronary.onnx' | relative_url }}" data-worker="{{ '/assets/js/seqseg-worker.js' | relative_url }}?v=5" data-tracer="{{ '/assets/js/seqseg-tracer.js' | relative_url }}?v=3" data-dcm2niix="{{ '/assets/js/dcm2niix/index.jpeg.js' | relative_url }}">
   <div class="seqseg-notice">
     <p>This research tool is not for clinical use and has not been validated for diagnosis or treatment.</p>
   </div>

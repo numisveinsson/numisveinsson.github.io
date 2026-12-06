@@ -46,7 +46,7 @@ og_image_alt: "Vascular models produced by SeqSeg"
   <img class="brand-logo brand-logo--dark" src="{{ '/assets/img/seqseg/seqseg-logo-dark.svg' | relative_url }}" alt="SeqSeg" width="260">
 </p>
 
-<div class="seqseg" id="seqseg" data-model="{{ '/assets/models/seqseg_coronary.onnx' | relative_url }}" data-example="{{ '/assets/data/seqseg_example.nii.gz' | relative_url }}" data-worker="{{ '/assets/js/seqseg-worker.js' | relative_url }}?v=2">
+<div class="seqseg" id="seqseg" data-model="{{ '/assets/models/seqseg_coronary.onnx' | relative_url }}" data-example="{{ '/assets/data/seqseg_example.nii.gz' | relative_url }}" data-worker="{{ '/assets/js/seqseg-worker.js' | relative_url }}?v=5">
   <div class="seqseg-notice">
     <p>This research demo is not for clinical use and has not been validated for diagnosis or treatment.</p>
   </div>
@@ -58,7 +58,7 @@ og_image_alt: "Vascular models produced by SeqSeg"
   </label>
 
   <p class="seqseg-example">No scan? <button type="button" id="seqseg-example">Try an example scan</button></p>
-  <p class="seqseg-example">Or race it first: <a href="{{ '/tools/seqseg-challenge/' | relative_url }}">can you trace the artery faster than SeqSeg?</a></p>
+  <p class="seqseg-example">Or race it first: <a href="{{ '/tools/seqseg-challenge/' | relative_url }}">can you trace the artery faster than SeqSeg?</a> Or <a href="{{ '/tools/seqseg/how-it-works/' | relative_url }}">watch how it works, step by step</a>.</p>
 
   <p class="seqseg-status" id="seqseg-load-status" role="status"></p>
 
@@ -115,6 +115,6 @@ og_image_alt: "Vascular models produced by SeqSeg"
 <p class="seqseg-credit">Example scan: cropped from case 0066_H_CORO_H of the <a href="https://www.vascularmodel.com">Vascular Model Repository</a> (Wilson, Ortiz and Johnson, J. Med. Devices 7(4), 2013), provided for research and development use. See its <a href="{{ '/assets/data/seqseg_example_LICENSE.txt' | relative_url }}">license</a>. The data was provided in whole or in part with Federal funds from the National Library of Medicine under Grant No. R01LM013120, and the National Heart, Lung, and Blood Institute, National Institutes of Health, Department of Health and Human Services, under Contract No. HHSN268201100035C.</p>
 <p class="seqseg-credit">Model weights: <a href="https://doi.org/10.5281/zenodo.23813298">SeqSeg nnU-Net weights, CT coronary segmentation</a> (CC BY 4.0). Method: <a href="https://doi.org/10.1007/s10439-024-03611-z">Sveinsson Cepero and Shadden, Annals of Biomedical Engineering, 2024</a>. Built on <a href="https://github.com/MIC-DKFZ/nnUNet">nnU-Net</a>, <a href="https://github.com/niivue/niivue">NiiVue</a> and <a href="https://onnxruntime.ai">ONNX Runtime</a>.</p>
 
-<div id="seqseg-tracer" data-src="{{ '/assets/js/seqseg-tracer.js' | relative_url }}?v=2" hidden></div>
+<div id="seqseg-tracer" data-src="{{ '/assets/js/seqseg-tracer.js' | relative_url }}?v=3" hidden></div>
 <script type="module" src="{{ '/assets/js/seqseg-tool.js' | relative_url }}?v=2"></script>
 {% include example-autoload.liquid button="seqseg-example" %}

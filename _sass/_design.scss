@@ -1322,3 +1322,26 @@ html[data-theme="dark"] {
 .cv-document a {
   overflow-wrap: anywhere;
 }
+
+// Link to the scroll story at the top of the research page.
+.research-story a {
+  display: block;
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--global-divider-color);
+  border-left: 3px solid var(--global-theme-color);
+  border-radius: 8px;
+  background: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--global-theme-color);
+    text-decoration: none;
+  }
+
+  strong {
+    color: var(--global-theme-color);
+  }
+}
