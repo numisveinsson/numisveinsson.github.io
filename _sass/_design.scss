@@ -464,6 +464,114 @@ h6,
   }
 }
 
+// "Try it in your browser" strip on the homepage.
+.try-lead {
+  color: var(--global-text-color-light);
+  margin: -0.5rem 0 1.25rem;
+}
+
+.try-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.try-card {
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: $radius;
+  color: var(--global-text-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.1rem 1.2rem;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+
+  h3 {
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  p {
+    color: var(--global-text-color-light);
+    flex: 1;
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--global-theme-color);
+    color: var(--global-text-color);
+    text-decoration: none;
+    transform: translateY(-2px);
+  }
+}
+
+.try-card__go {
+  color: var(--global-theme-color);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.try-card__tag {
+  color: var(--global-theme-color);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+// The deep learning demo leads, across the full row.
+.try-card--featured {
+  border-color: var(--global-theme-color);
+  grid-column: 1 / -1;
+
+  h3 {
+    font-size: 1.3rem;
+  }
+
+  p {
+    font-size: 1rem;
+  }
+}
+
+.try-software {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: 1.5rem;
+
+  > span {
+    color: var(--global-text-color-light);
+    font-size: 0.9rem;
+  }
+
+  > a {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .try-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .try-card {
+    transition: none;
+
+    &:hover,
+    &:focus-visible {
+      transform: none;
+    }
+  }
+}
+
 .update-grid {
   display: grid;
   gap: 3rem;
@@ -931,10 +1039,6 @@ h6,
   font-size: 0.85rem;
   font-weight: 600;
   padding: 0.45rem 0.95rem;
-  bottom: 0.75rem;
-  position: absolute;
-  right: 0.75rem;
-  z-index: 1;
 
   &:hover {
     background: var(--global-hover-color);
@@ -944,6 +1048,29 @@ h6,
     cursor: default;
     opacity: 0.5;
   }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.model-toggle--ghost {
+  background: transparent;
+  border: 1px solid var(--global-theme-color);
+  color: var(--global-theme-color);
+
+  &:hover {
+    background: var(--global-theme-color);
+    color: var(--global-hover-text-color);
+  }
+}
+
+// The viewer's controls sit under the model, so they never cover it.
+.model-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
 }
 
 .model-legend {

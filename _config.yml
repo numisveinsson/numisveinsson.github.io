@@ -189,6 +189,8 @@ exclude:
   - purgecss.config.js
   - README.md
   - readme_preview/
+  - reports/
+  - research_notes/
   - seqseg-backend/
   - vendor
 keep_files:

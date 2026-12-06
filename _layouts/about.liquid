@@ -26,10 +26,19 @@ layout: default
           camera-orbit="0deg 80deg 84%"
           exposure="1.05"
           tone-mapping="neutral"
-        ></model-viewer>
-        <button class="model-toggle" id="ct-toggle" type="button" role="switch" aria-checked="false" disabled>Show CT scan</button>
+          ar
+          ar-modes="webxr scene-viewer quick-look"
+          ar-scale="auto"
+          ar-placement="floor"
+        >
+          <span slot="ar-button" hidden></span>
+        </model-viewer>
       </div>
       <figcaption>
+        <div class="model-controls">
+          <button class="model-toggle" id="ct-toggle" type="button" role="switch" aria-checked="false" disabled>Show CT scan</button>
+          <button class="model-toggle model-toggle--ghost" id="ar-button" type="button" hidden>View in your room</button>
+        </div>
         <ul class="model-legend">
           {% for item in home.model.legend %}
             <li><span style="background: {{ item.color }}"></span>{{ item.name }}</li>
@@ -123,6 +132,50 @@ layout: default
     </div>
   </section>
 
+  <section class="home-section" id="try">
+    <div class="section-title">
+      <h2>Try it in your browser</h2>
+      <a href="{{ '/tools/' | relative_url }}">All tools &rarr;</a>
+    </div>
+    <p class="try-lead">
+      These tools run on your own computer. Your scan is never uploaded, and each tool comes with an example scan.
+    </p>
+    <div class="try-grid">
+      {% for group in site.data.tools.groups %}
+        {% for tool in group.tools %}
+          {% if tool.featured %}
+            <a class="try-card try-card--featured" href="{{ tool.url | relative_url }}">
+              <span class="try-card__tag">Deep learning, live</span>
+              <h3>{{ tool.name }}</h3>
+              <p>{{ tool.short | default: tool.text }}</p>
+              <span class="try-card__go">Open tool &rarr;</span>
+            </a>
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+      {% for group in site.data.tools.groups %}
+        {% for tool in group.tools %}
+          {% unless tool.featured %}
+            <a class="try-card" href="{{ tool.url | relative_url }}">
+              <h3>{{ tool.name }}</h3>
+              <p>{{ tool.short | default: tool.text }}</p>
+              <span class="try-card__go">Open tool &rarr;</span>
+            </a>
+          {% endunless %}
+        {% endfor %}
+      {% endfor %}
+    </div>
+    <div class="try-software">
+      <span>Open-source software</span>
+      <ul class="tool-list">
+        {% for tool in home.tools %}
+          <li><a href="{{ tool.url }}">{{ tool.name }}</a></li>
+        {% endfor %}
+      </ul>
+      <a href="{{ '/software/' | relative_url }}">All software &rarr;</a>
+    </div>
+  </section>
+
   <section class="home-section">
     <div class="section-title">
       <h2>Selected work</h2>
@@ -130,6 +183,7 @@ layout: default
     </div>
     <div class="work-list">
       {% for item in home.work %}
+        {% if item.in_spotlight and home.spotlight %}{% continue %}{% endif %}
         <article class="work-item">
           <div class="plate">
             <img src="{{ item.image | relative_url }}" alt="{{ item.alt }}" loading="lazy">
@@ -149,17 +203,6 @@ layout: default
     </div>
   </section>
 
-  <section class="home-section">
-    <div class="section-title">
-      <h2>Open tools</h2>
-      <a href="{{ '/software/' | relative_url }}">All software &rarr;</a>
-    </div>
-    <ul class="tool-list">
-      {% for tool in home.tools %}
-        <li><a href="{{ tool.url }}">{{ tool.name }}</a></li>
-      {% endfor %}
-    </ul>
-  </section>
 
   <section class="home-section">
     <div class="section-title">
@@ -246,6 +289,14 @@ layout: default
         frame.classList.toggle("is-ct", on);
         viewer.cameraOrbit = on ? "30deg 68deg auto" : "0deg 80deg 84%";
       });
+      // Phones and headsets that support AR can place the model, at life size, in the room.
+      if (viewer.canActivateAR) {
+        var ar = document.getElementById("ar-button");
+        ar.hidden = false;
+        ar.addEventListener("click", function () {
+          viewer.activateAR();
+        });
+      }
     });
     function load() {
       var script = document.createElement("script");
