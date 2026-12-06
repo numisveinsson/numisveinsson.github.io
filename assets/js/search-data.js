@@ -59,6 +59,22 @@ ninja.data = [{
             window.location.href = "/cv/";
           },
         },{
+        id: "tool-tools-seqseg",
+        title: "Try SeqSeg",
+        description: "Trace a coronary artery from a single seed point with a browser version of SeqSeg.",
+        section: "Browser tools",
+        handler: () => {
+          window.location.href = "/tools/seqseg/";
+        },
+      },{
+        id: "tool-tools-seqseg-challenge",
+        title: "Trace faster than SeqSeg",
+        description: "Race SeqSeg along a coronary artery. Click along the left anterior descending artery in a real coronary CT, get scored against an expert reference, then watch a replay of how the neural network traced the same vessel, step by step.",
+        section: "Browser tools",
+        handler: () => {
+          window.location.href = "/tools/seqseg-challenge/";
+        },
+      },{
         id: "tool-tools-scan-check",
         title: "Scan check",
         description: "Check any CT or MRI scan for basic quality problems, such as missing or clipped values, empty or duplicate slices, thick or tilted slices, cut-off anatomy, noise and metal.",
@@ -81,14 +97,6 @@ ninja.data = [{
         section: "Browser tools",
         handler: () => {
           window.location.href = "/tools/ccta-contrast/";
-        },
-      },{
-        id: "tool-tools-seqseg",
-        title: "Try SeqSeg",
-        description: "Trace a coronary artery from a single seed point with a browser version of SeqSeg.",
-        section: "Browser tools",
-        handler: () => {
-          window.location.href = "/tools/seqseg/";
         },
       },{
         id: "tool-tools-test-set-size",
