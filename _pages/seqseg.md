@@ -58,6 +58,7 @@ og_image_alt: "Vascular models produced by SeqSeg"
   </label>
 
   <p class="seqseg-example">No scan? <button type="button" id="seqseg-example">Try an example scan</button></p>
+  <p class="seqseg-example">Or race it first: <a href="{{ '/tools/seqseg-challenge/' | relative_url }}">can you trace the artery faster than SeqSeg?</a></p>
 
   <p class="seqseg-status" id="seqseg-load-status" role="status"></p>
 

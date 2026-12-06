@@ -157,6 +157,7 @@ layout: default
         {% endfor %}
       {% endfor %}
       {% for group in site.data.tools.groups %}
+        {% if group.compact %}{% continue %}{% endif %}
         {% for tool in group.tools %}
           {% unless tool.featured %}
             <article class="try-card">
@@ -164,7 +165,7 @@ layout: default
               <p>{{ tool.short | default: tool.text }}</p>
               <div class="try-card__go">
                 {% if tool.no_example %}
-                  <a href="{{ tool.url | relative_url }}">Open tool &rarr;</a>
+                  <a href="{{ tool.url | relative_url }}">{{ tool.cta | default: "Open tool" }} &rarr;</a>
                 {% else %}
                   <a href="{{ tool.url | relative_url }}?example">Try the example &rarr;</a>
                   <a href="{{ tool.url | relative_url }}">Open tool</a>
@@ -185,8 +186,17 @@ layout: default
       <a href="{{ '/tools/#software' | relative_url }}">All software &rarr;</a>
     </div>
     <div class="try-software">
-      <span>Learning to do research?</span>
-      <a href="{{ '/guides/' | relative_url }}">Follow the research workflow, from first question to shared code &rarr;</a>
+      <span>Research skills</span>
+      <ul class="tool-list">
+        {% for group in site.data.tools.groups %}
+          {% if group.compact %}
+            {% for tool in group.tools %}
+              <li><a href="{{ tool.url | relative_url }}" title="{{ tool.short | escape }}">{{ tool.name }}</a></li>
+            {% endfor %}
+          {% endif %}
+        {% endfor %}
+      </ul>
+      <a href="{{ '/guides/' | relative_url }}">The research workflow &rarr;</a>
     </div>
   </section>
 

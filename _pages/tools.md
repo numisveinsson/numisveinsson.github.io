@@ -31,7 +31,7 @@ og_image_alt: "Vascular models produced by SeqSeg"
             <p>{{ tool.text }}</p>
             <p class="tool-card__needs"><strong>You need:</strong> {{ tool.needs }}</p>
             <div class="work-item__links">
-              <a href="{{ tool.url | relative_url }}">Open tool</a>
+              <a href="{{ tool.url | relative_url }}">{{ tool.cta | default: "Open tool" }}</a>
               {% unless tool.no_example %}<a href="{{ tool.url | relative_url }}?example">Try the example scan</a>{% endunless %}
             </div>
           </div>

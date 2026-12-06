@@ -538,7 +538,7 @@ h6,
 // The deep learning demo leads, across the full row.
 .try-card--featured {
   border-color: var(--global-theme-color);
-  grid-column: 1 / -1;
+  grid-column: span 2;
 
   h3 {
     font-size: 1.3rem;
@@ -569,6 +569,10 @@ h6,
 @media (max-width: 767px) {
   .try-grid {
     grid-template-columns: 1fr;
+  }
+
+  .try-card--featured {
+    grid-column: auto;
   }
 }
 

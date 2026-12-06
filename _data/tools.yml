@@ -1,5 +1,21 @@
-# Browser tools shown on /tools/. Each runs locally; scans never leave the viewer's computer.
+# Browser tools shown on /tools/. Groups marked compact are listed as links, not cards, on the homepage.
+# Each runs locally; scans never leave the viewer's computer.
 groups:
+  - name: Segment and trace
+    tools:
+      - name: Try SeqSeg
+        featured: true
+        short: Click one point in a coronary CT and a neural network traces the artery in your browser.
+        url: /tools/seqseg/
+        text: Trace a coronary artery from a single seed point with a browser version of SeqSeg.
+        needs: A coronary CT angiogram (NIfTI) and one seed point
+      - name: Trace faster than SeqSeg
+        url: /tools/seqseg-challenge/
+        cta: Take the challenge
+        no_example: true
+        text: Race SeqSeg along a coronary artery. Click along the left anterior descending artery in a real coronary CT, get scored against an expert reference, then watch a replay of how the neural network traced the same vessel, step by step.
+        short: Click along a coronary artery against the clock, then watch how SeqSeg traced it.
+        needs: Nothing. A mouse or a finger, and about a minute
   - name: Check image quality
     tools:
       - name: Scan check
@@ -17,15 +33,8 @@ groups:
         url: /tools/ccta-contrast/
         text: Measure aortic root attenuation, noise, SNR and CNR in one or more 2D or 3D regions, trace the coronaries to measure contrast along each vessel, and export a CSV or PDF report.
         needs: A coronary CT angiogram (NIfTI, MHA, NRRD or DICOM) and a few marked points
-  - name: Segment and trace
-    tools:
-      - name: Try SeqSeg
-        featured: true
-        short: Click one point in a coronary CT and a neural network traces the artery in your browser.
-        url: /tools/seqseg/
-        text: Trace a coronary artery from a single seed point with a browser version of SeqSeg.
-        needs: A coronary CT angiogram (NIfTI) and one seed point
   - name: Plan and share a study
+    compact: true
     tools:
       - name: Test set size calculator
         url: /tools/test-set-size/
@@ -40,6 +49,7 @@ groups:
         short: Write the "Reproducing the results" README section and a CITATION.cff for your paper's code, with a checklist of gaps.
         needs: Nothing to upload. Details of your code, data and experiments
   - name: Practise research skills
+    compact: true
     tools:
       - name: Spot the flaw
         url: /tools/spot-the-flaw/
