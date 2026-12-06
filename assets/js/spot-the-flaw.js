@@ -136,7 +136,7 @@
     ORDER.forEach(function (id) {
       var f = FLAWS[id];
       var li = el("li");
-      var h = el("h4", "", number[id] + ". " + f.title);
+      var h = el("h3", "", number[id] + ". " + f.title);
       var wasFound = !revealOnly && sentences.some(function (s) {
         return s.dataset.id === id && s.classList.contains("is-found");
       });
@@ -157,7 +157,7 @@
     falseBox.textContent = "";
     falseBox.hidden = falseAlarms.length === 0;
     if (falseAlarms.length) {
-      falseBox.appendChild(el("h3", "software-heading", "Sentences you marked that are fine"));
+      falseBox.appendChild(el("h2", "tools-section-title", "Sentences you marked that are fine"));
       var ul = el("ul");
       falseAlarms.forEach(function (id) {
         var s = root.querySelector('.stf-s[data-id="' + id + '"]');

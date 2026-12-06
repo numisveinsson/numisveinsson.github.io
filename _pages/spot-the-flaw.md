@@ -40,8 +40,8 @@ _styles: |
   .stf-legend .l-false::before { border: 1px solid var(--global-text-color-light); }
   .stf-answers { display: grid; gap: 0.75rem; padding: 0; margin: 0; list-style: none; counter-reset: flaw; }
   .stf-answers li { border: 1px solid var(--global-divider-color); border-radius: 8px; padding: 0.75rem 1rem; background: var(--global-card-bg-color); }
-  .stf-answers h4 { font-size: 1rem; margin: 0 0 0.25rem; }
-  .stf-answers h4 .stf-tag { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-left: 0.5rem; padding: 0.1rem 0.4rem; border-radius: 4px; vertical-align: 0.1em; }
+  .stf-answers h3 { font-size: 1rem; margin: 0 0 0.25rem; }
+  .stf-answers h3 .stf-tag { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-left: 0.5rem; padding: 0.1rem 0.4rem; border-radius: 4px; vertical-align: 0.1em; }
   .stf-tag--found { background: color-mix(in srgb, #2e9e5b 22%, transparent); }
   .stf-tag--missed { background: color-mix(in srgb, #d9a400 25%, transparent); }
   .stf-answers p { margin: 0.25rem 0 0; font-size: 0.95rem; }
@@ -111,4 +111,4 @@ _styles: |
   </div>
 </div>
 
-<script src="{{ '/assets/js/spot-the-flaw.js' | relative_url }}?v=1"></script>
+<script src="{{ '/assets/js/spot-the-flaw.js' | relative_url }}?v=2"></script>

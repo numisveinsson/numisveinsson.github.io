@@ -66,6 +66,7 @@ _styles: |
   <p class="ch-status" id="ch-status" aria-live="polite"></p>
 
   <div class="ch-results" id="ch-results" hidden>
+    <h2 class="tools-section-title">How you did</h2>
     <p class="ch-verdict" id="ch-verdict" role="status" aria-live="polite" tabindex="-1"></p>
     <div class="ch-scores">
       <div class="ch-score" style="--swatch: #ffd23f">
@@ -99,6 +100,7 @@ _styles: |
     <summary>How the scoring and the race work</summary>
     <p><strong>The image.</strong> The scan is case 0066_H_CORO_H from the <a href="https://www.vascularmodel.com">Vascular Model Repository</a>, the same example scan as on the <a href="{{ '/tools/seqseg/' | relative_url }}">Try SeqSeg</a> page. Large bright structures such as the heart chambers were removed with a morphological top-hat filter, and the result was projected from the front (a maximum intensity projection). The artery is really curved in 3D, so in this view it can cross other vessels.</p>
     <p><strong>Your score.</strong> The reference is the expert centerline of the LAD from the repository, from the green dot to its end (about 15 cm long). <em>Coverage</em> is the share of the reference that lies within 2 mm of your trace in this view, and <em>accuracy</em> is the share of your trace that lies within 2 mm of the reference. The score combines the two (their harmonic mean), so tracing too little and tracing the wrong vessel both cost points.</p>
+    <p><strong>Playing.</strong> The game needs a mouse, trackpad or touch screen. Enter finishes a trace, and Backspace removes the last point.</p>
     <p><strong>SeqSeg.</strong> SeqSeg's run was recorded in this site's browser version on a Mac with WebGPU, from the same seed point, and is replayed with its real timing. It works in 3D: at each step it cuts a box around the vessel, segments it with a neural network, and picks the next point along the centerline. Its path is projected into this view and scored the same way. On another computer it may run faster or slower.</p>
   </details>
 </div>

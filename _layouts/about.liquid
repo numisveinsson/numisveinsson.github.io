@@ -15,7 +15,9 @@ layout: default
       </div>
     </div>
     <figure class="hero__model">
-      <div class="model-frame" id="heart-model-frame" style="background-image: url('{{ home.model.poster | relative_url }}')">
+      <div class="model-frame" id="heart-model-frame">
+        <img class="model-poster" src="{{ home.model.poster | relative_url }}" alt="" fetchpriority="high" decoding="async">
+        <button class="model-load" id="model-load" type="button" hidden>Explore in 3D</button>
         <model-viewer
           id="heart-model"
           data-src="{{ home.model.src | relative_url }}"
@@ -82,7 +84,7 @@ layout: default
     <div class="hero__bio">
       {{ content }}
     </div>
-    <aside class="hero__aside">
+    <div class="hero__aside">
       <div class="hero__photo">
         <img
           src="{{ home.portrait | relative_url }}"
@@ -97,7 +99,7 @@ layout: default
         <li><a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}">LinkedIn</a></li>
       </ul>
-    </aside>
+    </div>
   </section>
 
   <section class="profile-facts">
@@ -324,8 +326,10 @@ layout: default
     var viewer = document.getElementById("heart-model");
     var frame = document.getElementById("heart-model-frame");
     var toggle = document.getElementById("ct-toggle");
+    var loadButton = document.getElementById("model-load");
     viewer.addEventListener("load", function () {
-      frame.style.backgroundImage = "none";
+      frame.classList.add("is-loaded");
+      loadButton.hidden = true;
       var slices = viewer.model.materials.filter(function (material) {
         return material.name.indexOf("CT") === 0;
       });
@@ -349,7 +353,10 @@ layout: default
         });
       }
     });
+    var loading = false;
     function load() {
+      if (loading) return;
+      loading = true;
       var script = document.createElement("script");
       script.type = "module";
       script.src = "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.3.1/dist/model-viewer.min.js";
@@ -358,7 +365,21 @@ layout: default
       document.head.appendChild(script);
       viewer.setAttribute("src", viewer.dataset.src);
     }
+    // The viewer is a large script. On phones, tablets and slow connections it loads on a tap;
+    // elsewhere it loads once the page is idle and the viewer is near the screen.
+    var onDemand =
+      window.matchMedia("(pointer: coarse), (max-width: 767px)").matches ||
+      (navigator.connection && navigator.connection.saveData);
     function start() {
+      if (onDemand) {
+        loadButton.hidden = false;
+        loadButton.addEventListener("click", function () {
+          loadButton.textContent = "Loading 3D…";
+          loadButton.disabled = true;
+          load();
+        });
+        return;
+      }
       if (!("IntersectionObserver" in window)) {
         load();
         return;
@@ -374,10 +395,15 @@ layout: default
       );
       observer.observe(viewer);
     }
+    function whenIdle() {
+      if (onDemand) start();
+      else if ("requestIdleCallback" in window) window.requestIdleCallback(start, { timeout: 3000 });
+      else window.setTimeout(start, 1500);
+    }
     if (document.readyState === "complete") {
-      start();
+      whenIdle();
     } else {
-      window.addEventListener("load", start);
+      window.addEventListener("load", whenIdle);
     }
   })();
 </script>

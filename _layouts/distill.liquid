@@ -57,7 +57,7 @@
     {% include header.liquid %}
 
     <!-- Content -->
-    <div class="post distill">
+    <div class="post distill" role="main">
       <d-title>
         <h1>{{ page.title }}</h1>
         <p>{{ page.description }}</p>
@@ -69,7 +69,7 @@
       <d-article>
         {% if page.toc and page.toc.size > 0 %}
           <d-contents>
-            <nav class="l-text figcaption">
+            <nav class="l-text figcaption" aria-label="Contents">
               <h3>Contents</h3>
               {% for section in page.toc %}
                 <div>
@@ -90,7 +90,7 @@
 
         {% elsif page.toc == true %}
           <d-contents>
-            <nav class="l-text figcaption">
+            <nav class="l-text figcaption" aria-label="Contents">
               <h3>Contents</h3>
               {% toc %}
             </nav>

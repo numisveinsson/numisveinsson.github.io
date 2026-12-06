@@ -5,6 +5,7 @@ permalink: /tools/scan-check/
 description: Check any CT or MRI scan for basic quality problems, such as missing or clipped values, empty or duplicate slices, thick or tilted slices, cut-off anatomy, noise and metal, right in your browser.
 nav: false
 _styles: |
+  .sc-exams li a { text-decoration: underline; text-underline-offset: 2px; }
   .seqseg { display: grid; gap: 1.25rem; }
   .seqseg-notice { border-left: 3px solid var(--global-theme-color); padding: 0.5rem 0 0.5rem 1rem; color: var(--global-text-color-light); font-size: 0.95rem; }
   .seqseg-notice p { margin: 0; }
