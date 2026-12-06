@@ -47,3 +47,9 @@ groups:
         text: Review a short made-up segmentation paper with eight planted problems, such as data leakage, tuning on the test set and the wrong statistical test. Click the sentences you would question, then see what you found and how to fix each one.
         short: A five-minute peer review exercise. Find the eight problems planted in a made-up segmentation paper.
         needs: Nothing. About five minutes
+      - name: Read a paper in three passes
+        url: /tools/read-a-paper/
+        no_example: true
+        text: A timed companion for reading a research paper in three passes, from a ten-minute survey to a deep rebuild, with prompts for each pass, a checklist for medical imaging and machine learning papers, and notes you can download as Markdown.
+        short: Read papers faster and deeper with a timed three-pass guide that turns your answers into notes.
+        needs: A paper to read
