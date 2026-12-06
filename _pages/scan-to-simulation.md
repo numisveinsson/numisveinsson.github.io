@@ -12,6 +12,7 @@ _styles: |
   .st-frame { position: relative; aspect-ratio: 728 / 709; background: #000; border-radius: 12px; overflow: hidden; }
   .st-frame > * { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 0.5s ease; }
   .st-frame canvas { display: block; object-fit: contain; background: #000; }
+  .st-frame video { object-fit: contain; background: #0b0d12; }
   .st-frame model-viewer { --poster-color: transparent; background: radial-gradient(circle at 50% 40%, #2a2f3a, #0b0d12 70%); }
   .st-chart { display: grid; align-content: center; padding: 1.25rem; background: rgba(8, 10, 14, 0.82); color: #fff; }
   .st-chart svg { width: 100%; height: auto; overflow: visible; }
@@ -30,6 +31,8 @@ _styles: |
   .st-step.is-on .st-card { border-color: var(--global-theme-color); }
   .st-card h2 { font-size: 1.35rem; margin: 0 0 0.5rem; }
   .st-card p { margin: 0 0 0.75rem; }
+  .st-card ul { margin: 0 0 0.75rem; padding-left: 1.1rem; }
+  .st-card li { margin-bottom: 0.4rem; }
   .st-card .st-num { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--global-theme-color); margin-bottom: 0.25rem; }
   .st-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .st-links a { display: inline-block; padding: 0.35rem 0.8rem; border: 1px solid var(--global-divider-color); border-radius: 999px; font-size: 0.9rem; text-decoration: none; }
@@ -67,6 +70,7 @@ _styles: |
         </svg>
         <p>Blood flow into the aorta over one heartbeat, the inflow used for this model.</p>
       </div>
+      <video id="st-video" class="st-off" muted loop playsinline preload="none" poster="{{ '/assets/data/scan-to-simulation/flow_poster.jpg' | relative_url }}" data-src="{{ '/assets/data/scan-to-simulation/flow.mp4' | relative_url }}"></video>
       <span class="st-label" id="st-label"></span>
     </div>
     <div class="st-dots" id="st-dots"></div>
@@ -164,7 +168,22 @@ _styles: |
       </div>
     </section>
 
-    <section class="st-step" data-view="simulate1d">
+    <section class="st-step" data-view="analysis">
+      <div class="st-card">
+        <span class="st-num">10 · Reading the result</span>
+        <h2>Where the blood goes, and how hard it is pushed</h2>
+        <p>Here are both results of the 1D simulation at once, rendered with VTK. Colour on the vessel wall shows pressure; each white streak is a particle of blood moving at the speed the simulation gives at its place and moment, slowed down four times. In each beat the blood surges, then nearly stops.</p>
+        <p>What the numbers say for this patient:</p>
+        <ul>
+          <li><strong>Flow split.</strong> Of the 3.3 mL/s that enters the coronary arteries, the left coronary artery takes two thirds and the right one third, as is typical.</li>
+          <li><strong>Speed.</strong> Blood reaches about 45 cm/s in the main coronary arteries at the peak of the beat, faster than in the aortic root (about 37 cm/s), because the arteries are so narrow.</li>
+          <li><strong>A travelling wave.</strong> The pressure rise reaches the far end of the LAD about 50 ms after it leaves the aortic root, 15.6 cm upstream: a wave speed of about 3 m/s.</li>
+          <li><strong>No flow-limiting narrowing.</strong> Doctors judge a narrowing by the ratio of the pressure beyond it to the aortic pressure (FFR); 0.80 or less usually means treatment. Here the ratio is 0.95 at the end of the LAD and no lower than 0.93 anywhere. This simulation is at rest, while FFR is measured at maximal flow, where the ratio would be lower.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="st-step" data-view="analysis">
       <div class="st-card">
         <span class="st-num">Why it matters</span>
         <h2>Automating the slow part</h2>
@@ -174,10 +193,10 @@ _styles: |
           <a href="{{ '/tools/seqseg/' | relative_url }}">Try SeqSeg on a scan</a>
           <a href="{{ '/publications/' | relative_url }}">Publications</a>
         </div>
-        <p class="st-credit">Scan, centerlines and model: case 0066_H_CORO_H of the <a href="https://www.vascularmodel.com">Vascular Model Repository</a> (Wilson, Ortiz and Johnson, J. Med. Devices 7(4), 2013), provided for research and development use; see its <a href="{{ '/assets/data/seqseg_example_LICENSE.txt' | relative_url }}">license</a>. The data was provided in whole or in part with Federal funds from the National Library of Medicine under Grant No. R01LM013120, and the National Heart, Lung, and Blood Institute, National Institutes of Health, Department of Health and Human Services, under Contract No. HHSN268201100035C. The 3D model shown is a simplified version of the repository's surface. The 0D and 1D simulations were run with <a href="https://github.com/BryannGan/MIROS">MIROS</a> on the repository's surface with its caps opened, the repository's inflow for this case, outlet models tuned to 120/80 mmHg at the aortic root, and 4% of the inflow to the coronary arteries, split between the outlets in proportion to radius cubed (Murray's law). These targets are typical values, not this patient's measurements.</p>
+        <p class="st-credit">Scan, centerlines and model: case 0066_H_CORO_H of the <a href="https://www.vascularmodel.com">Vascular Model Repository</a> (Wilson, Ortiz and Johnson, J. Med. Devices 7(4), 2013), provided for research and development use; see its <a href="{{ '/assets/data/seqseg_example_LICENSE.txt' | relative_url }}">license</a>. The data was provided in whole or in part with Federal funds from the National Library of Medicine under Grant No. R01LM013120, and the National Heart, Lung, and Blood Institute, National Institutes of Health, Department of Health and Human Services, under Contract No. HHSN268201100035C. The 3D model shown is a simplified version of the repository's surface. The 0D and 1D simulations were run with <a href="https://github.com/BryannGan/MIROS">MIROS</a> on the repository's surface with its caps opened, the repository's inflow for this case, outlet models tuned to 120/80 mmHg at the aortic root, and 4% of the inflow to the coronary arteries, split between the outlets in proportion to radius cubed (Murray's law). These targets are typical values, not this patient's measurements. The movie was rendered with VTK from the 1D results; the streaks move with the simulated mean speed, spread across each vessel with a blunt profile.</p>
       </div>
     </section>
   </div>
 </div>
 
-<script src="{{ '/assets/js/scan-to-simulation.js' | relative_url }}?v=5"></script>
+<script src="{{ '/assets/js/scan-to-simulation.js' | relative_url }}?v=6"></script>

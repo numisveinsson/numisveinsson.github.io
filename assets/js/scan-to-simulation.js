@@ -10,6 +10,7 @@
   const model = $("model");
   const chart = $("chart");
   const label = $("label");
+  const video = $("video");
   const sections = Array.from(root.querySelectorAll(".st-step"));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -362,6 +363,24 @@
     document.head.appendChild(script);
   }
 
+  // ---- The VTK movie of the 1D result, loaded when it is close ------------------------
+  function loadVideo() {
+    if (video.getAttribute("src")) return;
+    video.setAttribute("src", video.dataset.src);
+    video.preload = "auto";
+    // With reduced motion the movie does not play by itself; it gets controls instead.
+    if (reduceMotion) video.controls = true;
+  }
+  function showVideo(on) {
+    video.classList.toggle("st-off", !on);
+    if (on) {
+      loadVideo();
+      // The label would cover the controls that reduced motion adds.
+      label.textContent = reduceMotion ? "" : "MIROS 1D simulation · rendered with VTK · slowed down 4×";
+      if (!reduceMotion && video.paused) video.play().catch(() => {});
+    } else if (!video.paused) video.pause();
+  }
+
   // ---- Showing a view -----------------------------------------------------------------
   function show(view, p) {
     currentView = view;
@@ -370,6 +389,7 @@
     canvas.classList.toggle("st-off", !onCanvas);
     model.classList.toggle("st-off", !(view === "model" || view === "physics"));
     chart.classList.toggle("st-off", view !== "physics");
+    showVideo(view === "analysis");
     if (view === "model" || view === "physics") label.textContent = view === "model" ? "Drag to turn" : "";
     if (!story) return;
     if (onCanvas) {
@@ -420,6 +440,7 @@
     }
     if (["model", "physics", "tree"].includes(view)) loadModel();
     if (["physics", "simulate", "simulate1d", "model"].includes(view)) loadZeroD();
+    if (view === "simulate1d") loadVideo();
     show(view, p);
   }
 
