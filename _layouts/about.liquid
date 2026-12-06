@@ -365,10 +365,11 @@ layout: default
       document.head.appendChild(script);
       viewer.setAttribute("src", viewer.dataset.src);
     }
-    // The viewer is a large script. On phones, tablets and slow connections it loads on a tap;
+    // The viewer is a large script. On phones and with data saver on it loads on a tap;
     // elsewhere it loads once the page is idle and the viewer is near the screen.
     var onDemand =
-      window.matchMedia("(pointer: coarse), (max-width: 767px)").matches ||
+      // A phone: a touch screen whose short side is under 600 px, in either orientation.
+      (window.matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600) ||
       (navigator.connection && navigator.connection.saveData);
     function start() {
       if (onDemand) {
