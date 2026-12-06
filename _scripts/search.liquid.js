@@ -52,6 +52,49 @@ ninja.data = [
       {%- endif -%}
     {%- endif -%}
   {%- endfor -%}
+  {%- comment -%} Browser tools and software, from _data/tools.yml and _data/software.yml {%- endcomment -%}
+  {%- for group in site.data.tools.groups -%}
+    {%- for tool in group.tools -%}
+      {
+        id: {{ 'tool-' | append: tool.url | slugify | jsonify }},
+        title: {{ tool.name | jsonify }},
+        description: {{ tool.text | strip_newlines | jsonify }},
+        section: "Browser tools",
+        handler: () => {
+          window.location.href = {{ tool.url | relative_url | jsonify }};
+        },
+      },
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- for tool in site.data.software.tools -%}
+    {%- assign code_link = tool.links | where: 'label', 'Code' | first -%}
+    {%- assign web_link = tool.links | where: 'label', 'Website' | first -%}
+    {%- assign target = code_link.url | default: web_link.url -%}
+    {
+      id: {{ 'software-' | append: tool.name | slugify | jsonify }},
+      title: {{ tool.name | jsonify }},
+      description: {{ tool.text | strip_newlines | jsonify }},
+      section: "Software",
+      handler: () => {
+        {%- if target contains '://' %}
+          window.open({{ target | jsonify }}, "_blank");
+        {%- else %}
+          window.location.href = {{ '/tools/#software' | relative_url | jsonify }};
+        {%- endif %}
+      },
+    },
+  {%- endfor -%}
+  {%- for item in site.data.software.extensions -%}
+    {
+      id: {{ 'software-' | append: item.name | slugify | jsonify }},
+      title: {{ item.name | jsonify }},
+      description: {{ item.text | strip_newlines | jsonify }},
+      section: "Software",
+      handler: () => {
+        window.open({{ item.url | jsonify }}, "_blank");
+      },
+    },
+  {%- endfor -%}
   {%- if site.posts_in_search -%}
     {%- for post in site.posts -%}
       {

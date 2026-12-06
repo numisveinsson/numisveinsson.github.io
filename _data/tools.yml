@@ -30,6 +30,6 @@ groups:
       - name: Test set size calculator
         url: /tools/test-set-size/
         no_example: true
-        text: Work out how precise a mean Dice score will be, how many test cases a study needs, and how many it takes to show that one method beats another. Paste scores from a pilot run to estimate the spread.
+        text: Work out how precise a mean Dice score will be, how many test cases a study needs (its sample size), and how many it takes to show that one method beats another. Paste scores from a pilot run to estimate the spread.
         short: How many test cases does your segmentation study need? Get the confidence interval, test set size, or paired comparison power.
         needs: Nothing to upload. A rough idea of how much your scores vary, or a few pilot scores to paste
