@@ -32,7 +32,7 @@ ninja.data = [{
           },
         },{id: "nav-tools",
           title: "Tools",
-          description: "Research tools for medical images that run in your browser. Your scan stays on your computer and is never uploaded.",
+          description: "Research tools for medical images and study planning that run in your browser. Your data stays on your computer and is never uploaded.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/tools/";
