@@ -53,7 +53,7 @@ _styles: |
   data-slices="{{ '/assets/data/scan-to-simulation/slices.jpg' | relative_url }}"
   data-raw="{{ '/assets/data/scan-to-simulation/front_raw.jpg' | relative_url }}"
   data-filtered="{{ '/assets/data/seqseg-challenge/challenge.jpg' | relative_url }}"
-  data-zerod="{{ '/assets/data/scan-to-simulation/miros_0d.json' | relative_url }}">
+  data-zerod="{{ '/assets/data/scan-to-simulation/miros_results.json' | relative_url }}">
 
   <div class="st-visual" aria-hidden="true">
     <div class="st-frame">
@@ -148,6 +148,15 @@ _styles: |
         <h2>Pressure through a heartbeat</h2>
         <p>This is the result for this patient. Colour shows blood pressure along every vessel as the heart beats, here slowed down three times. Pressure rises in all vessels as the heart pumps, and drops a little along each artery toward its end.</p>
         <p>The whole pipeline, from surface to tuned results, took 45 seconds on a laptop; the simulation itself took under a second. One limit to keep in mind: these outlet models leave out the squeeze of the beating heart muscle on its arteries, so in this simulation coronary flow peaks during the beat, while in a real heart it peaks between beats.</p>
+      </div>
+    </section>
+
+    <section class="st-step" data-view="simulate1d">
+      <div class="st-card">
+        <span class="st-num">9 · One dimension more</span>
+        <h2>The same patient in 1D</h2>
+        <p>A <strong>1D model</strong> keeps the length of every vessel and lets its walls stretch, so the pressure wave from each heartbeat travels down the arteries instead of arriving everywhere at once. MIROS builds it from the same centerlines and outlet models.</p>
+        <p>The two agree closely. The 1D model gives 117/75 mmHg at the aortic root against 121/76 in 0D, and its pressure drops a few mmHg more along the small coronary branches. It took about six and a half minutes to run, against under a second for 0D: more detail costs more time, and 3D costs far more still.</p>
         <div class="st-links">
           <a href="https://doi.org/10.1007/s13239-026-00868-4">The MIROS paper</a>
           <a href="https://github.com/BryannGan/MIROS">MIROS code</a>
@@ -155,7 +164,7 @@ _styles: |
       </div>
     </section>
 
-    <section class="st-step" data-view="simulate">
+    <section class="st-step" data-view="simulate1d">
       <div class="st-card">
         <span class="st-num">Why it matters</span>
         <h2>Automating the slow part</h2>
@@ -165,10 +174,10 @@ _styles: |
           <a href="{{ '/tools/seqseg/' | relative_url }}">Try SeqSeg on a scan</a>
           <a href="{{ '/publications/' | relative_url }}">Publications</a>
         </div>
-        <p class="st-credit">Scan, centerlines and model: case 0066_H_CORO_H of the <a href="https://www.vascularmodel.com">Vascular Model Repository</a> (Wilson, Ortiz and Johnson, J. Med. Devices 7(4), 2013), provided for research and development use; see its <a href="{{ '/assets/data/seqseg_example_LICENSE.txt' | relative_url }}">license</a>. The data was provided in whole or in part with Federal funds from the National Library of Medicine under Grant No. R01LM013120, and the National Heart, Lung, and Blood Institute, National Institutes of Health, Department of Health and Human Services, under Contract No. HHSN268201100035C. The 3D model shown is a simplified version of the repository's surface. The 0D simulation was run with <a href="https://github.com/BryannGan/MIROS">MIROS</a> on the repository's surface with its caps opened, the repository's inflow for this case, outlet models tuned to 120/80 mmHg at the aortic root, and 4% of the inflow to the coronary arteries, split between the outlets in proportion to radius cubed (Murray's law). These targets are typical values, not this patient's measurements.</p>
+        <p class="st-credit">Scan, centerlines and model: case 0066_H_CORO_H of the <a href="https://www.vascularmodel.com">Vascular Model Repository</a> (Wilson, Ortiz and Johnson, J. Med. Devices 7(4), 2013), provided for research and development use; see its <a href="{{ '/assets/data/seqseg_example_LICENSE.txt' | relative_url }}">license</a>. The data was provided in whole or in part with Federal funds from the National Library of Medicine under Grant No. R01LM013120, and the National Heart, Lung, and Blood Institute, National Institutes of Health, Department of Health and Human Services, under Contract No. HHSN268201100035C. The 3D model shown is a simplified version of the repository's surface. The 0D and 1D simulations were run with <a href="https://github.com/BryannGan/MIROS">MIROS</a> on the repository's surface with its caps opened, the repository's inflow for this case, outlet models tuned to 120/80 mmHg at the aortic root, and 4% of the inflow to the coronary arteries, split between the outlets in proportion to radius cubed (Murray's law). These targets are typical values, not this patient's measurements.</p>
       </div>
     </section>
   </div>
 </div>
 
-<script src="{{ '/assets/js/scan-to-simulation.js' | relative_url }}?v=4"></script>
+<script src="{{ '/assets/js/scan-to-simulation.js' | relative_url }}?v=5"></script>
