@@ -267,6 +267,33 @@ layout: default
   </section>
 </div>
 
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": {{ site.first_name | append: " " | append: site.last_name | jsonify }},
+    "url": {{ site.url | append: site.baseurl | append: "/" | jsonify }},
+    "image": {{ home.portrait | absolute_url | jsonify }},
+    "jobTitle": "Postdoctoral Fellow",
+    "description": {{ home.mission | jsonify }},
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Oden Institute for Computational Engineering and Sciences, The University of Texas at Austin"
+    },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "University of California, Berkeley" },
+      { "@type": "CollegeOrUniversity", "name": "University of Iceland" }
+    ],
+    "knowsAbout": {{ home.interests | split: ", " | jsonify }},
+    "sameAs": [
+      "https://orcid.org/{{ site.data.socials.orcid_id }}",
+      "https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}",
+      "https://github.com/{{ site.data.socials.github_username }}",
+      "https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}"
+    ]
+  }
+</script>
+
 <script>
   // Load the 3D viewer only when a visitor gets near it, so the page stays light.
   (function () {
