@@ -138,7 +138,7 @@ layout: default
       <a href="{{ '/tools/' | relative_url }}">All tools &rarr;</a>
     </div>
     <p class="try-lead">
-      These tools run on your own computer. Your scan is never uploaded, and each tool comes with an example scan.
+      These tools run on your own computer. Nothing you load is uploaded, and the imaging tools come with an example scan.
     </p>
     <div class="try-grid">
       {% for group in site.data.tools.groups %}
@@ -163,8 +163,12 @@ layout: default
               <h3><a href="{{ tool.url | relative_url }}">{{ tool.name }}</a></h3>
               <p>{{ tool.short | default: tool.text }}</p>
               <div class="try-card__go">
-                <a href="{{ tool.url | relative_url }}?example">Try the example &rarr;</a>
-                <a href="{{ tool.url | relative_url }}">Open tool</a>
+                {% if tool.no_example %}
+                  <a href="{{ tool.url | relative_url }}">Open tool &rarr;</a>
+                {% else %}
+                  <a href="{{ tool.url | relative_url }}?example">Try the example &rarr;</a>
+                  <a href="{{ tool.url | relative_url }}">Open tool</a>
+                {% endif %}
               </div>
             </article>
           {% endunless %}

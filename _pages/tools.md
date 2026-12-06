@@ -2,7 +2,7 @@
 layout: page
 title: Tools
 permalink: /tools/
-description: Research tools for medical images that run in your browser. Your scan stays on your computer and is never uploaded.
+description: Research tools for medical images and study planning that run in your browser. Your data stays on your computer and is never uploaded.
 nav: true
 nav_order: 3.5
 ---
@@ -18,7 +18,7 @@ nav_order: 3.5
           <p class="tool-card__needs"><strong>You need:</strong> {{ tool.needs }}</p>
           <div class="work-item__links">
             <a href="{{ tool.url | relative_url }}">Open tool</a>
-            <a href="{{ tool.url | relative_url }}?example">Try the example scan</a>
+            {% unless tool.no_example %}<a href="{{ tool.url | relative_url }}?example">Try the example scan</a>{% endunless %}
           </div>
         </div>
       </article>
