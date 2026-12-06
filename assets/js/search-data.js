@@ -23,16 +23,9 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/publications/";
           },
-        },{id: "nav-software",
-          title: "Software",
-          description: "Open tools, data and research projects from my work in computational medicine.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/software/";
-          },
-        },{id: "nav-tools",
-          title: "Tools",
-          description: "Research tools for medical images and study planning that run in your browser. Your data stays on your computer and is never uploaded.",
+        },{id: "nav-tools-and-software",
+          title: "Tools and software",
+          description: "Research tools that run in your browser, and the open-source software behind my work in computational medicine.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/tools/";
@@ -65,7 +58,151 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "post-one-model-heart-and-vessels-how-meshgrow-builds-simulation-ready-cardiovascular-anatomy",
+        },{
+        id: "tool-tools-scan-check",
+        title: "Scan check",
+        description: "Check any CT or MRI scan for basic quality problems, such as missing or clipped values, empty or duplicate slices, thick or tilted slices, cut-off anatomy, noise and metal.",
+        section: "Browser tools",
+        handler: () => {
+          window.location.href = "/tools/scan-check/";
+        },
+      },{
+        id: "tool-tools-vessel-check",
+        title: "Aorta and pulmonary CT check",
+        description: "Check whether a contrast CT is good enough to segment the aorta or the pulmonary arteries, from contrast, noise, edge contrast, timing, streaks and coverage.",
+        section: "Browser tools",
+        handler: () => {
+          window.location.href = "/tools/vessel-check/";
+        },
+      },{
+        id: "tool-tools-ccta-contrast",
+        title: "CCTA Quality Assessment",
+        description: "Measure aortic root attenuation, noise, SNR and CNR in one or more 2D or 3D regions, trace the coronaries to measure contrast along each vessel, and export a CSV or PDF report.",
+        section: "Browser tools",
+        handler: () => {
+          window.location.href = "/tools/ccta-contrast/";
+        },
+      },{
+        id: "tool-tools-seqseg",
+        title: "Try SeqSeg",
+        description: "Trace a coronary artery from a single seed point with a browser version of SeqSeg.",
+        section: "Browser tools",
+        handler: () => {
+          window.location.href = "/tools/seqseg/";
+        },
+      },{
+        id: "tool-tools-test-set-size",
+        title: "Test set size calculator",
+        description: "Work out how precise a mean Dice score will be, how many test cases a study needs (its sample size), and how many it takes to show that one method beats another. Paste scores from a pilot run to estimate the spread.",
+        section: "Browser tools",
+        handler: () => {
+          window.location.href = "/tools/test-set-size/";
+        },
+      },{
+        id: "tool-tools-reproducibility",
+        title: "Reproducibility README builder",
+        description: "Answer a few questions about your code, data and experiments, and get the \"Reproducing the results\" section of a README and a CITATION.cff file, with a checklist of what a reader would still have to guess.",
+        section: "Browser tools",
+        handler: () => {
+          window.location.href = "/tools/reproducibility/";
+        },
+      },{
+        id: "tool-tools-spot-the-flaw",
+        title: "Spot the flaw",
+        description: "Review a short made-up segmentation paper with eight planted problems, such as data leakage, tuning on the test set and the wrong statistical test. Click the sentences you would question, then see what you found and how to fix each one.",
+        section: "Browser tools",
+        handler: () => {
+          window.location.href = "/tools/spot-the-flaw/";
+        },
+      },{
+        id: "tool-tools-read-a-paper",
+        title: "Read a paper in three passes",
+        description: "A timed companion for reading a research paper in three passes, from a ten-minute survey to a deep rebuild, with prompts for each pass, a checklist for medical imaging and machine learning papers, and notes you can download as Markdown.",
+        section: "Browser tools",
+        handler: () => {
+          window.location.href = "/tools/read-a-paper/";
+        },
+      },{
+    id: "guides-research-workflow",
+    title: "Research workflow",
+    description: "A map of a research project, from the first question to shared code and data, with guides and tools for each stage: reading papers, planning a study, checking data and results, and sharing.",
+    section: "Browser tools",
+    handler: () => {
+      window.location.href = "/guides/";
+    },
+  },{
+      id: "software-seqseg",
+      title: "SeqSeg",
+      description: "Deep learning framework for automated vascular segmentation and model construction from CT and MR images.",
+      section: "Software",
+      handler: () => {
+          window.open("https://github.com/numisveinsson/SeqSeg", "_blank");
+      },
+    },{
+      id: "software-meshgrow",
+      title: "MeshGrow",
+      description: "Unified pipeline for building simulation-ready cardiac and vascular meshes from CT and MR images.",
+      section: "Software",
+      handler: () => {
+          window.open("https://github.com/numisveinsson/MeshGrow", "_blank");
+      },
+    },{
+      id: "software-miros",
+      title: "MIROS",
+      description: "Medical image to patient-specific reduced-order hemodynamic simulation in minutes, integrating SeqSeg with SimVascular's 1D and 0D solvers.",
+      section: "Software",
+      handler: () => {
+          window.open("https://github.com/BryannGan/MIROS", "_blank");
+      },
+    },{
+      id: "software-simvascular",
+      title: "SimVascular",
+      description: "Open-source platform for patient-specific blood flow simulation. I contribute software, documentation and user support.",
+      section: "Software",
+      handler: () => {
+          window.open("https://github.com/SimVascular/SimVascular", "_blank");
+      },
+    },{
+      id: "software-vascular-model-repository",
+      title: "Vascular Model Repository",
+      description: "A public resource for sharing high-quality vascular data and models, with standardized metadata and quality control.",
+      section: "Software",
+      handler: () => {
+          window.open("https://www.vascularmodel.com", "_blank");
+      },
+    },{
+      id: "software-slicerseqseg",
+      title: "SlicerSeqSeg",
+      description: "3D Slicer extension for seed-based vascular segmentation using SeqSeg and nnU-Net",
+      section: "Software",
+      handler: () => {
+        window.open("https://github.com/numisveinsson/SlicerSeqSeg", "_blank");
+      },
+    },{
+      id: "software-slicerlinflonet",
+      title: "SlicerLinFloNet",
+      description: "3D Slicer extension for simulation-ready whole-heart meshes and segmentations using LinFlo-Net",
+      section: "Software",
+      handler: () => {
+        window.open("https://github.com/numisveinsson/SlicerLinFloNet", "_blank");
+      },
+    },{
+      id: "software-linflo-net",
+      title: "LinFlo-Net",
+      description: "Deep learning package for diffeomorphic whole-heart mesh generation",
+      section: "Software",
+      handler: () => {
+        window.open("https://github.com/ArjunNarayanan/LinFlo-Net", "_blank");
+      },
+    },{
+      id: "software-vascular-segment-sampler",
+      title: "vascular-segment-sampler",
+      description: "Blood vessel image data processing for vascular segmentation and analysis",
+      section: "Software",
+      handler: () => {
+        window.open("https://github.com/numisveinsson/vascular-segment-sampler", "_blank");
+      },
+    },{id: "post-one-model-heart-and-vessels-how-meshgrow-builds-simulation-ready-cardiovascular-anatomy",
         
           title: "One Model, Heart and Vessels: How MeshGrow Builds Simulation-Ready Cardiovascular Anatomy",
         
